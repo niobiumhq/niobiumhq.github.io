@@ -147,7 +147,7 @@ test("reads as a finished page without scripts, and ships SEO & AI discovery fil
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto("http://127.0.0.1:4330/pl/");
   await expect(page.getByRole("heading", { name: pl.faq.title })).toBeVisible();
-  await expect(page.getByRole("link", { name: pl.hero.get }).first()).toHaveAttribute("href", /releases\/latest$/);
+  await expect(page.getByRole("link", { name: pl.hero.get }).first()).toHaveAttribute("href", /releases\/download\/v0\.1\.0\/Niobium_0\.1\.0_x64-setup\.exe$/);
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld["@graph"].map((x: { "@type": string }) => x["@type"])).toEqual(["WebSite", "SoftwareApplication", "FAQPage"]);
 

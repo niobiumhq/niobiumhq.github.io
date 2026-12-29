@@ -8,6 +8,7 @@ const here = import.meta.dirname;
 const base = process.env.SITE_BASE ?? "/";
 const origin = process.env.SITE_ORIGIN ?? "https://niobiumhq.github.io";
 const repo = "https://github.com/niobiumhq/windows";
+const downloadUrl = `${repo}/releases/download/v0.1.0/Niobium_0.1.0_x64-setup.exe`;
 const pkg = JSON.parse(readFileSync(join(here, "package.json"), "utf8"));
 const { pages } = await import("./.ssr/server.js");
 const dist = join(here, "dist");
@@ -52,7 +53,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
         name: "Niobium",
         description,
         url: urlOf(lang),
-        downloadUrl: `${repo}/releases/latest`,
+        downloadUrl,
         softwareVersion: pkg.version,
         operatingSystem: "Windows 10, Windows 11",
         applicationCategory: "DeveloperApplication",
@@ -194,7 +195,7 @@ writeFileSync(
     "",
     "## Links",
     "",
-    `- [Download latest Windows release](${repo}/releases/latest)`,
+    `- [Download latest Windows installer (v0.1.0)](${downloadUrl})`,
     `- [Source code on GitHub](${repo})`,
     `- [Installing on Windows](${repo}/blob/main/docs/windows.md)`,
     `- [MIT License](${repo}/blob/main/LICENSE)`,

@@ -51,7 +51,7 @@ export type Text = {
   past: { title: string; lead: string; day: string; days: Day[]; undone: string };
   ask: { title: string; lead: string; items: Record<"away" | "why" | "tried" | "lines" | "undo", Step>; sample: string; open: string; close: string; toast: string; rule: string; crossed: string; failed: [string, string, string]; take: string; bring: string; taken: string };
   folder: { name: string; what: string; title: string; lead: string; online: string; files: [string, string][] };
-  faq: { title: string; items: Step[] };
+  faq: { title: string; items: Step[]; translate: { title: string; text: string; cta: string } };
   end: { title: string; lead: string; facts: [string, string, string] };
   foot: { licence: string; others: string; install: string; free: string };
 };

@@ -1670,6 +1670,34 @@ a.btn:active {
   color: var(--ink-2);
   text-wrap: pretty;
 }
+.translate-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding: var(--s-5);
+  border-radius: var(--r-4);
+  background: var(--level-1);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.translate-card > svg {
+  margin-top: 2px;
+  color: var(--accent);
+}
+.translate-card h3 {
+  font: 600 var(--t-4) var(--sans);
+  letter-spacing: -0.014em;
+}
+.translate-card p {
+  margin-top: var(--s-1);
+  font: 400 var(--t-3) var(--sans);
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.translate-card .look {
+  margin-top: var(--s-2);
+  text-decoration: none;
+}
 @supports (interpolate-size: allow-keywords) {
   .faq {
     interpolate-size: allow-keywords;
