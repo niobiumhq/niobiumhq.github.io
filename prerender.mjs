@@ -35,6 +35,16 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g
 const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, "\\u003c");
 const OG_LOCALE = { en: "en_US", pl: "pl_PL", de: "de_DE", es: "es_ES" };
 
+const choose = `<script>
+      (() => {
+        const known = ${JSON.stringify(pages.map((p) => p.lang))};
+        let want;
+        try { want = localStorage.getItem("lang"); } catch {}
+        want ??= navigator.languages.map((l) => l.toLowerCase().split("-")[0]).find((l) => known.includes(l));
+        if (want && want !== "en" && known.includes(want)) location.replace(${JSON.stringify(base)} + want + "/" + location.hash);
+      })();
+    </script>`;
+
 for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
   const langChunk = assets.find((f) => f.startsWith(`${lang}-`) && f.endsWith(".js"));
   const schema = {
@@ -117,6 +127,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
   const page = shell
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace("<!--head-->", () => head)
+    .replace("<!--choose-->", () => (lang === "en" ? choose : ""))
     .replace("<!--app-->", () => html);
   mkdirSync(join(dist, pathOf(lang)), { recursive: true });
   writeFileSync(join(dist, pathOf(lang), "index.html"), page);

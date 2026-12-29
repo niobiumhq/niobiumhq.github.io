@@ -10,39 +10,31 @@ const at = (lang: string) => (lang === "en" ? "/" : `/${lang}/`);
 const LANGS = Object.keys(TEXT) as (keyof typeof TEXT)[];
 
 test.describe("language", () => {
+  for (const [locale, lang] of [["en-GB", "en"], ["pl-PL", "pl"], ["de-AT", "de"], ["es-MX", "es"], ["fr-FR", "en"]] as const)
+    test.describe(() => {
+      test.use({ locale });
+      test(`a visitor with ${locale} reads ${lang}`, async ({ page }) => {
+        await page.goto("/");
+        await expect(page).toHaveURL(new RegExp(`${at(lang)}$`));
+        await expect(page.locator("html")).toHaveAttribute("lang", lang);
+        await expect(page.getByRole("heading", { level: 1 })).toContainText(
+          TEXT[lang].hero.title[1].replace(/\u00a0/g, " ").replace(/\{\w+\} /, ""),
+        );
+      });
+    });
+
   test.describe(() => {
     test.use({ locale: "pl-PL" });
-    test("offers Polish without redirecting away from English", async ({ page }) => {
+    test("a chosen language wins over the browser's", async ({ page }) => {
+      await page.goto("/");
+      await expect(page).toHaveURL(/\/pl\/$/);
+      await page.getByRole("combobox").selectOption("en");
+      await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await page.goto("/");
       await expect(page).toHaveURL(/\/$/);
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
-      const hint = page.getByRole("complementary", { name: "Polski" });
-      await expect(hint).toBeVisible();
-      await hint.getByRole("link", { name: "Czytaj po polsku" }).click();
-      await expect(page).toHaveURL(/\/pl\/$/);
-      await expect(page.locator("html")).toHaveAttribute("lang", "pl");
-    });
-
-    test("dismissing the language hint remembers the choice", async ({ page }) => {
-      await page.goto("/");
-      const hint = page.getByRole("complementary", { name: "Polski" });
-      await expect(hint).toBeVisible();
-      await hint.getByRole("button", { name: en.ask.close }).click();
-      await expect(hint).toBeHidden();
-      await page.reload();
-      await expect(hint).toBeHidden();
     });
   });
-
-  for (const lang of LANGS) {
-    test(`serves ${lang} directly at ${at(lang)}`, async ({ page }) => {
-      await page.goto(at(lang));
-      await expect(page.locator("html")).toHaveAttribute("lang", lang);
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(
-        TEXT[lang].hero.title[1].replace(/\u00a0/g, " ").replace(/\{\w+\} /, ""),
-      );
-    });
-  }
 });
 
 test("the desk takes answers, supports keyboard tabs, and starts over", async ({ page }) => {
