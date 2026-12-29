@@ -79,6 +79,14 @@ export function App({ lang, t }: { lang: Lang; t: Text }) {
               </details>
               );
             })}
+            <aside className="translate-card" aria-labelledby="translate-title">
+              <Languages size={20} strokeWidth={1.5} aria-hidden />
+              <div>
+                <h3 id="translate-title">{t.faq.translate.title}</h3>
+                <p>{t.faq.translate.text}</p>
+                <a className="look" href={LINKS.issues}><Mark name="github" size={16} />{t.faq.translate.cta}</a>
+              </div>
+            </aside>
           </div>
         </section>
         <End t={t.end}><Get t={t.hero} /></End>

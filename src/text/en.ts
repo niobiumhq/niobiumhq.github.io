@@ -152,6 +152,11 @@ export default {
       { title: "How do I get rid of it?", text: "In Settings, under This project, choose Remove. The instructions for agents disappear and your code stays as it is. Notes are deleted only if you ask for that." },
       { title: "Is there a version for Mac or Linux?", text: "Not at the moment. Niobium is made for Windows." },
     ],
+    translate: {
+      title: "Help improve German and Spanish",
+      text: "The German and Spanish translations haven't been read by native speakers yet. If you spot an awkward phrase, open an issue on GitHub and help make Niobium sound natural.",
+      cta: "Help translate on GitHub",
+    },
   },
   end: { title: "Pick up where you left off", lead: "It takes one folder and a few minutes. You see every line before it's added.", facts: ["No account", "No tracking", "MIT licence"] },
   foot: { licence: "MIT licence", others: "Work by other people", install: "Installing on Windows", free: "Niobium isn't connected to Anthropic, OpenAI, Google or any other maker of the agents named here." },

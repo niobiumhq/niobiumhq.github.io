@@ -152,6 +152,11 @@ const text = {
       { title: "Jak się tego pozbyć?", text: "W Ustawieniach, w części „Ten projekt”, wybierz „Usuń”. Instrukcje dla agentów znikną, a kod zostanie bez zmian. Notatki są usuwane tylko na Twoje życzenie." },
       { title: "Czy jest wersja na Maca albo Linuksa?", text: "Na razie nie. Niobium powstaje dla Windows." },
     ],
+    translate: {
+      title: "Pomóż ulepszyć niemiecki i hiszpański",
+      text: "Niemieckiego i hiszpańskiego nie czytał jeszcze rodzimy użytkownik. Jeśli widzisz nienaturalne sformułowanie, otwórz zgłoszenie na GitHubie i pomóż poprawić tłumaczenie.",
+      cta: "Pomóż w tłumaczeniu na GitHubie",
+    },
   },
   end: { title: "Podejmij pracę tam, gdzie stanęła", lead: "Wystarczy jeden folder i kilka minut. Zobaczysz każdą linijkę, zanim zostanie dodana.", facts: ["Bez konta", "Bez śledzenia", "Licencja MIT"] },
   foot: { licence: "Licencja MIT", others: "Praca innych osób", install: "Instalacja w Windows", free: "Niobium nie jest powiązane z Anthropic, OpenAI, Google ani innymi twórcami wymienionych tu agentów." },
