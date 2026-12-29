@@ -1836,18 +1836,20 @@ footer [aria-current] {
 }
 .lang-hint {
   position: fixed;
-  right: var(--s-4);
-  bottom: var(--s-4);
+  top: calc(var(--bar) + var(--s-3));
+  left: 50%;
+  translate: -50% 0;
   z-index: 45;
   display: inline-flex;
   align-items: center;
   gap: var(--s-1);
-  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-3);
+  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-4);
   border-radius: var(--r-full);
   background: var(--level-2);
-  box-shadow: var(--float);
+  box-shadow: 0 0 0 1px var(--accent), var(--float);
   font: 500 var(--t-2) var(--sans);
   color: var(--ink);
+  white-space: nowrap;
 }
 .lang-hint a {
   display: inline-flex;
