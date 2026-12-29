@@ -2,9 +2,9 @@ import type { Text } from "./type";
 
 const month = "Dezember";
 export default {
-  title: "Niobium — Projektgedächtnis für KI-Agenten (Windows)",
-  description: "KI-Agenten halten Änderungen, Entscheidungen und Fehlversuche im Projekt fest. Der nächste macht weiter, und du prüfst alles an einem ruhigen Ort.",
-  ogImageAlt: "Vorschau von Niobium — Projektgedächtnis für KI-Agenten unter Windows",
+  title: "Niobium - Projektgedächtnis für KI-Agenten (Windows)",
+  description: "KI-Agenten halten Änderungen, Entscheidungen und Fehlversuche im Projekt fest. Der nächste macht weiter, und du prüfst alles an einem Ort.",
+  ogImageAlt: "Vorschau von Niobium - Projektgedächtnis für KI-Agenten unter Windows",
   skip: "Zum Inhalt springen",
   nav: { main: "Hauptnavigation", how: "So funktioniert es", faq: "Fragen", source: "Quellcode", language: "Sprache" },
   hero: {

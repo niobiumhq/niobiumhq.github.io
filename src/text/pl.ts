@@ -2,9 +2,9 @@ import type { Text } from "./type";
 
 const month = "grudnia";
 const text = {
-  title: "Niobium — Pamięć projektu dla agentów AI na Windows",
-  description: "Agenci AI zapisują zmiany, decyzje i nieudane próby w folderze projektu. Następny pracuje dalej, a Ty sprawdzasz wszystko w jednej spokojnej aplikacji.",
-  ogImageAlt: "Podgląd aplikacji Niobium — pamięć projektu dla agentów AI na Windows",
+  title: "Niobium - Pamięć projektu dla agentów AI na Windows",
+  description: "Agenci AI zapisują zmiany, decyzje i nieudane próby w folderze projektu. Następny pracuje dalej, a Ty sprawdzasz wszystko w jednej aplikacji na Windows.",
+  ogImageAlt: "Podgląd aplikacji Niobium - pamięć projektu dla agentów AI na Windows",
   skip: "Przejdź do treści",
   nav: { main: "Nawigacja główna", how: "Jak to działa", faq: "Pytania", source: "Kod źródłowy", language: "Język" },
   hero: {

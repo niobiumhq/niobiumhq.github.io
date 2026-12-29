@@ -2,9 +2,9 @@ import type { Text } from "./type";
 
 const month = "de diciembre";
 export default {
-  title: "Niobium — Memoria de proyecto para agentes de IA",
+  title: "Niobium - Memoria de proyecto para agentes de IA",
   description: "Tus agentes de IA anotan cambios, decisiones e intentos fallidos en tu proyecto. El siguiente continúa y tú revisas todo en una sola app de Windows.",
-  ogImageAlt: "Vista previa de Niobium — memoria de proyecto para agentes de IA en Windows",
+  ogImageAlt: "Vista previa de Niobium - memoria de proyecto para agentes de IA en Windows",
   skip: "Ir al contenido",
   nav: { main: "Navegación principal", how: "Cómo funciona", faq: "Preguntas", source: "Código fuente", language: "Idioma" },
   hero: {

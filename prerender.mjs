@@ -1,6 +1,6 @@
 // Turns the built page into one finished HTML file per language, with inlined CSS,
 // preloaded fonts & hero image, JSON-LD structured data, robots.txt, sitemap.xml,
-// llms.txt and 404.html — ready for browsers, search engines and AI crawlers.
+// llms.txt and 404.html, ready for browsers, search engines and AI crawlers.
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -122,7 +122,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
   writeFileSync(join(dist, pathOf(lang), "index.html"), page);
 }
 
-// robots.txt — explicitly welcomes search engines and AI crawlers.
+// robots.txt: explicitly welcomes search engines and AI crawlers.
 writeFileSync(
   join(dist, "robots.txt"),
   [
@@ -169,7 +169,7 @@ writeFileSync(
   ].join("\n"),
 );
 
-// llms.txt — concise Markdown summary for AI assistants and search tools.
+// llms.txt: concise Markdown summary for AI assistants and search tools.
 writeFileSync(
   join(dist, "llms.txt"),
   [
@@ -213,7 +213,7 @@ writeFileSync(
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
     <meta name="robots" content="noindex" />
-    <title>404 — Niobium</title>
+    <title>404 - Niobium</title>
     <style>
       :root { color-scheme: dark light; font-family: system-ui, -apple-system, sans-serif; }
       body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #0d0f13; color: #f4f5f7; }
