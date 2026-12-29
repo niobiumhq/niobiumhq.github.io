@@ -1,0 +1,26 @@
+# Niobium
+
+> Free, open-source Windows desktop app that gives AI coding agents shared project memory in plain Markdown files inside your repository.
+
+Niobium lets AI agents (Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, Gemini CLI, and any agent that reads `AGENTS.md`) record what changed, what was decided, and what failed in a local `niobium/` folder. Humans review work, answer decision cards, enforce red lines, and undo individual changes without needing to know Git or code.
+
+## Key facts
+
+- **Platform:** Windows 10 and Windows 11
+- **Price & license:** Free and open source (MIT License)
+- **Privacy:** Local plain-text files next to your code; no account, no cloud server, no tracking
+- **Languages:** English, Polish, German, Spanish
+
+## Pages
+
+- [English](https://niobiumhq.github.io/): Main overview, interactive demo, and FAQ
+- [Polski](https://niobiumhq.github.io/pl/): Polish version
+- [Deutsch](https://niobiumhq.github.io/de/): German version
+- [Español](https://niobiumhq.github.io/es/): Spanish version
+
+## Links
+
+- [Download latest Windows installer (v0.1.0)](https://github.com/niobiumhq/windows/releases/download/v0.1.0/Niobium_0.1.0_x64-setup.exe)
+- [Source code on GitHub](https://github.com/niobiumhq/windows)
+- [Installing on Windows](https://github.com/niobiumhq/windows/blob/main/docs/windows.md)
+- [MIT License](https://github.com/niobiumhq/windows/blob/main/LICENSE)
