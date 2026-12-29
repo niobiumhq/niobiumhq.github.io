@@ -1834,46 +1834,6 @@ footer a:hover {
 footer [aria-current] {
   color: var(--ink);
 }
-.lang-hint {
-  position: fixed;
-  top: calc(var(--bar) + var(--s-3));
-  left: 50%;
-  translate: -50% 0;
-  z-index: 45;
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-1);
-  padding: var(--s-1) var(--s-2) var(--s-1) var(--s-4);
-  border-radius: var(--r-full);
-  background: var(--level-2);
-  box-shadow: 0 0 0 1px var(--accent), var(--float);
-  font: 500 var(--t-2) var(--sans);
-  color: var(--ink);
-  white-space: nowrap;
-}
-.lang-hint a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  min-height: 36px;
-  padding-right: var(--s-2);
-  text-decoration: none;
-}
-.lang-hint a:hover {
-  color: var(--accent);
-}
-.lang-hint button {
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--r-full);
-  color: var(--ink-2);
-}
-.lang-hint button:hover {
-  background: var(--fill-2);
-  color: var(--ink);
-}
 
 /* ----------------------------------------------------------- narrow windows */
 @media (max-width: 960px) {

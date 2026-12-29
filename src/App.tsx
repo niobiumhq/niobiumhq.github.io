@@ -1,5 +1,5 @@
 import { MotionConfig } from "motion/react";
-import { AppWindow, Bot, ChevronDown, ChevronRight, FileText, Folder, GitBranch, Globe, Languages, ShieldAlert, Trash2, X } from "lucide-react";
+import { AppWindow, Bot, ChevronDown, ChevronRight, FileText, Folder, GitBranch, Globe, Languages, ShieldAlert, Trash2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { file, LINKS } from "./links";
 import { Ask } from "./parts/Ask";
@@ -13,12 +13,6 @@ import { Caption, Logo, Mark, Windows } from "./parts/ui";
 import { type Lang, LANGS, NAMES, type Text } from "./text/type";
 
 const QUESTIONS = [GitBranch, Bot, ShieldAlert, Globe, Trash2, AppWindow];
-const SWITCH_LABEL: Record<Lang, string> = {
-  en: "Read in English",
-  pl: "Czytaj po polsku",
-  de: "Auf Deutsch lesen",
-  es: "Leer en español",
-};
 
 const home = (l: Lang) => file(l === "en" ? "" : `${l}/`);
 const remember = (l: string) => {
@@ -101,7 +95,6 @@ export function App({ lang, t }: { lang: Lang; t: Text }) {
         <nav aria-label={t.nav.language}>{LANGS.map((l) => <a key={l} href={home(l)} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined} onClick={() => remember(l)}>{NAMES[l]}</a>)}</nav>
         <p>{t.foot.free}</p>
       </footer>
-      <LangHint lang={lang} closeLabel={t.ask.close} />
     </MotionConfig>
   );
 }
@@ -145,29 +138,3 @@ const Get = ({ t }: { t: Text["hero"] }) => (
     <small>{t.note}</small>
   </div>
 );
-
-/** Offers the visitor's browser language without redirecting bots or hurting page load. */
-function LangHint({ lang, closeLabel }: { lang: Lang; closeLabel: string }) {
-  const [want, setWant] = useState<Lang | null>(null);
-  useEffect(() => {
-    try {
-      if (localStorage.getItem("lang")) return;
-    } catch {}
-    const match = navigator.languages
-      .map((l) => l.toLowerCase().split("-")[0] as Lang)
-      .find((l) => (LANGS as readonly string[]).includes(l));
-    if (match && match !== lang) setWant(match);
-  }, [lang]);
-  if (!want) return null;
-  return (
-    <aside className="lang-hint" aria-label={NAMES[want]}>
-      <a href={home(want)} hrefLang={want} lang={want} onClick={() => remember(want)}>
-        <Languages size={16} strokeWidth={1.75} aria-hidden />
-        {SWITCH_LABEL[want]}
-      </a>
-      <button type="button" aria-label={closeLabel} onClick={() => { remember(lang); setWant(null); }}>
-        <X size={16} strokeWidth={1.75} aria-hidden />
-      </button>
-    </aside>
-  );
-}
