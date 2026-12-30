@@ -1,4 +1,5 @@
 /* The website wears the app's own colours, sizes and type. The rules are in DESIGN.md. */
+@import "./fonts.css";
 @import "./styles/tokens.css";
 
 :root {

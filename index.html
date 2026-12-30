@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f5f6f7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1c1f" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f5f6" media="(prefers-color-scheme: light)" />
     <!--head-->
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
@@ -20,6 +20,9 @@
         const paint = () => (document.documentElement.dataset.theme = light.matches ? "light" : "dark");
         light.addEventListener("change", paint);
         paint();
+        // What the download button should offer. Only read here, never sent.
+        const ua = navigator.userAgent;
+        document.documentElement.dataset.on = /Android|iPhone|iPad|Mobile/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1) ? "phone" : /Windows/.test(ua) ? "windows" : "other";
       })();
     </script>
     <!--choose-->
