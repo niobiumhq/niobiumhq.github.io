@@ -1,6 +1,5 @@
-@import "../fonts.css";
-
-/* Every colour, size and distance in the app. The contract is in DESIGN.md. */
+/* Every colour, size and distance, shared with the app. Values: "Niobium Design Cardboard", 2026-12-30, ahead of niobiumhq/windows.
+   When the app has them too, `npm run tokens` copies the file from there and writes its commit here. */
 @property --mood {
   syntax: "<color>";
   inherits: true;
@@ -38,7 +37,7 @@
   --code: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
 
   --rail: 232px;
-  --gutter: 48px;
+  --gutter: 32px;
   --stage: 1280px;
   --out: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -47,51 +46,59 @@
 :root,
 .night {
   color-scheme: dark;
-  --bg: oklch(0.165 0.008 255);
-  --level-1: oklch(0.2 0.009 255);
-  --level-2: oklch(0.24 0.01 255);
-  --level-3: oklch(0.29 0.011 255);
-  --ink: oklch(0.965 0.003 255);
-  --ink-2: oklch(0.86 0.008 255);
-  --ink-3: oklch(0.775 0.012 255);
+  --bg: oklch(0.225 0.006 270);
+  --level-1: oklch(0.262 0.007 270);
+  --level-2: oklch(0.305 0.008 270);
+  --level-3: oklch(0.36 0.01 270);
+  --ink: oklch(0.967 0.003 270);
+  --ink-2: oklch(0.875 0.008 270);
+  --ink-3: oklch(0.795 0.01 270);
   --line: oklch(1 0 0 / 0.08);
   --line-2: oklch(1 0 0 / 0.16);
-  --fill: oklch(1 0 0 / 0.05);
-  --fill-2: oklch(1 0 0 / 0.1);
-  --accent: oklch(0.8 0.105 230);
-  --accent-hot: oklch(0.86 0.085 230);
+  --fill: oklch(1 0 0 / 0.06);
+  --fill-2: oklch(1 0 0 / 0.11);
+  --accent: oklch(0.8 0.105 232);
+  --accent-hot: oklch(0.86 0.085 232);
   --on-accent: oklch(0.2 0.04 240);
-  --ok: oklch(0.79 0.16 152);
+  --ok: oklch(0.8 0.155 152);
   --ok-hot: oklch(0.85 0.14 152);
   --on-ok: oklch(0.2 0.05 155);
   --stale: oklch(0.82 0.13 80);
-  --red: oklch(0.79 0.12 25);
+  --red: oklch(0.805 0.11 25);
   --red-line: oklch(0.63 0.21 26);
   --red-fill: oklch(0.55 0.19 27);
   --on-red: oklch(1 0 0);
-  --glass: oklch(0.24 0.012 255 / 0.88);
+  --glass-side: oklch(0.33 0.012 270 / 0.48);
+  --glass: oklch(0.29 0.01 270 / 0.95);
+  --edge-light: oklch(1 0 0 / 0.14);
   --veil: oklch(0.1 0.01 255 / 0.6);
   --knob: oklch(1 0 0);
   --float: 0 0 0 1px oklch(1 0 0 / 0.1), 0 16px 48px -12px oklch(0 0 0 / 0.7);
   --photo: 0 0 0 1px oklch(1 0 0 / 0.12), 0 24px 48px -16px oklch(0 0 0 / 0.6);
+  --agent-claude: oklch(0.72 0.085 50);
+  --agent-codex: oklch(0.82 0.008 260);
+  --agent-antigravity: oklch(0.72 0.11 300);
+  --agent-grok: oklch(0.86 0.025 95);
+  --agent-copilot: oklch(0.76 0.09 195);
+  --agent-gemini: oklch(0.74 0.11 350);
   --aura: 16%;
   --haze: brightness(0.7) saturate(1.4);
 }
 :root[data-theme="light"] {
   color-scheme: light;
-  --bg: oklch(0.972 0.002 255);
+  --bg: oklch(0.97 0.002 270);
   --level-1: oklch(1 0 0);
-  --level-2: oklch(0.985 0.002 255);
-  --level-3: oklch(0.95 0.003 255);
-  --ink: oklch(0.22 0.01 255);
-  --ink-2: oklch(0.41 0.012 255);
-  --ink-3: oklch(0.5 0.012 255);
-  --line: oklch(0.2 0.02 255 / 0.1);
-  --line-2: oklch(0.2 0.02 255 / 0.2);
-  --fill: oklch(0.2 0.02 255 / 0.045);
-  --fill-2: oklch(0.2 0.02 255 / 0.09);
-  --accent: oklch(0.5 0.115 240);
-  --accent-hot: oklch(0.45 0.115 240);
+  --level-2: oklch(0.985 0.002 270);
+  --level-3: oklch(0.945 0.003 270);
+  --ink: oklch(0.22 0.008 270);
+  --ink-2: oklch(0.41 0.01 270);
+  --ink-3: oklch(0.5 0.01 270);
+  --line: oklch(0.2 0.01 270 / 0.1);
+  --line-2: oklch(0.2 0.01 270 / 0.2);
+  --fill: oklch(0.2 0.01 270 / 0.05);
+  --fill-2: oklch(0.2 0.01 270 / 0.09);
+  --accent: oklch(0.5 0.12 245);
+  --accent-hot: oklch(0.45 0.12 245);
   --on-accent: oklch(1 0 0);
   --ok: oklch(0.5 0.125 152);
   --ok-hot: oklch(0.45 0.12 152);
@@ -100,7 +107,9 @@
   --red: oklch(0.51 0.185 27);
   --red-line: oklch(0.6 0.22 27);
   --red-fill: oklch(0.53 0.19 27);
+  --glass-side: oklch(1 0 0 / 0.62);
   --glass: oklch(1 0 0 / 0.92);
+  --edge-light: oklch(1 0 0 / 0.9);
   --veil: oklch(0.3 0.02 255 / 0.3);
   --float: 0 0 0 1px oklch(0.2 0.02 255 / 0.1), 0 16px 48px -12px oklch(0.2 0.03 255 / 0.28);
   --photo: 0 0 0 1px oklch(0.2 0.02 255 / 0.1), 0 24px 48px -20px oklch(0.2 0.03 255 / 0.35);
@@ -115,18 +124,6 @@
     --ink-3: var(--ink);
   }
 }
-/* The small pictures in Settings show both themes at once. */
-.tiny .light {
-  --paper: oklch(0.94 0.003 255);
-  --card: oklch(1 0 0);
-  --text: oklch(0.3 0.01 255);
-}
-.tiny .dark {
-  --paper: oklch(0.165 0.008 255);
-  --card: oklch(0.27 0.011 255);
-  --text: oklch(0.9 0.004 255);
-}
-
 @media (min-width: 1920px) and (min-height: 1000px) {
   :root {
     --stage: 1520px;
@@ -136,7 +133,6 @@
 @media (max-width: 1040px) {
   :root {
     --rail: 64px;
-    --gutter: 32px;
   }
 }
 @media (max-width: 720px) {

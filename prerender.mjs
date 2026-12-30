@@ -8,8 +8,8 @@ const here = import.meta.dirname;
 const base = process.env.SITE_BASE ?? "/";
 const origin = process.env.SITE_ORIGIN ?? "https://niobiumhq.github.io";
 const repo = "https://github.com/niobiumhq/windows";
-const downloadUrl = `${repo}/releases/download/v0.1.0/Niobium_0.1.0_x64-setup.exe`;
-const pkg = JSON.parse(readFileSync(join(here, "package.json"), "utf8"));
+const release = JSON.parse(readFileSync(join(here, "src/release.json"), "utf8"));
+const downloadUrl = `${repo}/releases/download/v${release.version}/${release.file}`;
 const { pages } = await import("./.ssr/server.js");
 const dist = join(here, "dist");
 const assetsDir = join(dist, "assets");
@@ -26,8 +26,8 @@ if (cssMatch) {
   rmSync(join(dist, cssFile), { force: true });
 }
 
-const latinFont = assets.find((f) => f.startsWith("inter-latin-wght-normal-") && f.endsWith(".woff2"));
-const latinExtFont = assets.find((f) => f.startsWith("inter-latin-ext-wght-normal-") && f.endsWith(".woff2"));
+const latinFont = assets.find((f) => f.startsWith("inter-latin-opsz-normal-") && f.endsWith(".woff2"));
+const latinExtFont = assets.find((f) => f.startsWith("inter-latin-ext-opsz-normal-") && f.endsWith(".woff2"));
 
 const pathOf = (lang) => (lang === "en" ? "" : `${lang}/`);
 const urlOf = (lang) => `${origin}${base}${pathOf(lang)}`;
@@ -64,7 +64,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
         description,
         url: urlOf(lang),
         downloadUrl,
-        softwareVersion: pkg.version,
+        softwareVersion: release.version,
         operatingSystem: "Windows 10, Windows 11",
         applicationCategory: "DeveloperApplication",
         license: "https://opensource.org/licenses/MIT",
@@ -94,7 +94,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
   const preloads = [
     latinFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${latinFont}" />`,
     lang === "pl" && latinExtFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${latinExtFont}" />`,
-    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}garden/night-660.webp 660w, ${base}garden/night.webp 1140w" imagesizes="(max-width: 720px) 88vw, 620px" />`,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}garden/night-660.webp 660w, ${base}garden/night.webp 1140w" imagesizes="(max-width: 720px) 88vw, 480px" />`,
     langChunk && `<link rel="modulepreload" crossorigin href="${base}assets/${langChunk}" />`,
   ].filter(Boolean);
 
@@ -188,7 +188,7 @@ writeFileSync(
     "",
     "> Free, open-source Windows desktop app that gives AI coding agents shared project memory in plain Markdown files inside your repository.",
     "",
-    "Niobium lets AI agents (Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, Gemini CLI, and any agent that reads `AGENTS.md`) record what changed, what was decided, and what failed in a local `niobium/` folder. Humans review work, answer decision cards, enforce red lines, and undo individual changes without needing to know Git or code.",
+    "Niobium lets AI agents (Claude Code, Codex, Antigravity, Grok Build (formerly Cursor), GitHub Copilot, Gemini CLI, and any agent that reads `AGENTS.md`) record what changed, what was decided, and what failed in a local `niobium/` folder. Humans review work, answer decision cards, enforce red lines, and undo individual changes without needing to know Git or code.",
     "",
     "## Key facts",
     "",
@@ -206,7 +206,7 @@ writeFileSync(
     "",
     "## Links",
     "",
-    `- [Download latest Windows installer (v0.1.0)](${downloadUrl})`,
+    `- [Download latest Windows installer (v${release.version})](${downloadUrl})`,
     `- [Source code on GitHub](${repo})`,
     `- [Installing on Windows](${repo}/blob/main/docs/windows.md)`,
     `- [MIT License](${repo}/blob/main/LICENSE)`,
@@ -225,27 +225,30 @@ writeFileSync(
     <meta name="color-scheme" content="dark light" />
     <meta name="robots" content="noindex" />
     <title>404 - Niobium</title>
+    <link rel="icon" href="${base}favicon.ico" sizes="any" />
     <style>
-      :root { color-scheme: dark light; font-family: system-ui, -apple-system, sans-serif; }
-      body { margin: 0; min-height: 100svh; display: grid; place-items: center; padding: 24px; background: #0d0f13; color: #f4f5f7; }
-      @media (prefers-color-scheme: light) { body { background: #f5f6f7; color: #191c22; } }
-      main { max-width: 440px; text-align: center; }
-      h1 { font-size: 32px; margin: 0 0 12px; }
-      p { opacity: 0.78; margin: 0 0 24px; line-height: 1.5; }
-      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-      a { color: inherit; padding: 8px 14px; border-radius: 8px; border: 1px solid color-mix(in srgb, currentColor 22%, transparent); text-decoration: none; }
-      a:hover { border-color: currentColor; }
+      :root { color-scheme: dark light; --bg: oklch(0.225 0.006 270); --ink: oklch(0.967 0.003 270); --ink-2: oklch(0.875 0.008 270); --fill: oklch(1 0 0 / 0.06); --line: oklch(1 0 0 / 0.16); --tile: #000; --bars: #fff; }
+      @media (prefers-color-scheme: light) { :root { --bg: oklch(0.97 0.002 270); --ink: oklch(0.22 0.008 270); --ink-2: oklch(0.41 0.01 270); --fill: oklch(0.2 0.01 270 / 0.05); --line: oklch(0.2 0.01 270 / 0.2); --tile: #fff; --bars: #000; } }
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 400 17px/28px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+      main { max-width: 440px; padding: 24px; text-align: center; }
+      h1 { margin: 24px 0 8px; font-size: 40px; line-height: 48px; font-weight: 600; letter-spacing: -0.028em; }
+      p { margin: 0 0 32px; color: var(--ink-2); }
+      nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+      a { padding: 8px 20px; border-radius: 999px; background: var(--fill); box-shadow: inset 0 0 0 1px var(--line); color: inherit; font-weight: 500; font-size: 15px; text-decoration: none; }
+      a:hover { background: var(--line); }
+      a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
     </style>
   </head>
   <body>
     <main>
+      <svg width="64" height="64" viewBox="60 60 904 904" aria-hidden="true"><rect x="68" y="68" width="888" height="888" rx="230" fill="var(--tile)" /><g fill="var(--bars)"><path d="M260 648V504a144 144 0 0 1 144-144v288a144 144 0 0 1-144 144z" /><rect x="440" y="296" width="144" height="432" rx="72" /><path d="M764 376v144a144 144 0 0 1-144 144V376a144 144 0 0 1 144-144z" /></g></svg>
       <h1>Page not found</h1>
-      <p>This link doesn't exist on Niobium. Choose a language to go home.</p>
+      <p>Nobody wrote this one down. Choose a language to go home.</p>
       <nav>
         <a href="${base}">English</a>
-        <a href="${base}pl/">Polski</a>
-        <a href="${base}de/">Deutsch</a>
-        <a href="${base}es/">Español</a>
+        <a href="${base}pl/" lang="pl">Polski</a>
+        <a href="${base}de/" lang="de">Deutsch</a>
+        <a href="${base}es/" lang="es">Español</a>
       </nav>
     </main>
   </body>

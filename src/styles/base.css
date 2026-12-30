@@ -1,0 +1,386 @@
+/* The website wears the app's own colours, sizes and type. Each part of the page keeps its own rules next to it, in src/parts. */
+@import "../fonts.css";
+@import "./tokens.css";
+
+:root {
+  /* Headlines are read from further away here than in the app. */
+  --d-1: clamp(38px, 5.4vw, 68px);
+  --d-2: clamp(32px, 4.2vw, 52px);
+  --edge: clamp(16px, 4vw, 48px);
+  --gap: clamp(96px, 12vw, 168px);
+  --bar: 52px;
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--s-9);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 var(--t-4) var(--sans);
+  font-feature-settings: "cv11", "ss03", "calt";
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd {
+  margin: 0;
+  padding: 0;
+  font-weight: inherit;
+  font-size: inherit;
+}
+ul, ol {
+  list-style: none;
+}
+i {
+  font-style: normal;
+}
+button, input {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: inherit;
+  cursor: pointer;
+}
+b {
+  font-weight: 600;
+}
+small {
+  font: 400 var(--t-2) var(--sans);
+  color: var(--ink-3);
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+svg {
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--r-1);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip {
+  position: fixed;
+  left: var(--s-4);
+  top: var(--s-3);
+  z-index: 60;
+  padding: var(--s-2) var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--accent);
+  color: var(--on-accent);
+  translate: 0 -80px;
+}
+.skip:focus {
+  translate: none;
+}
+.wrap {
+  width: 100%;
+  max-width: calc(1200px + 2 * var(--edge));
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+.part {
+  padding-top: var(--gap);
+}
+.display {
+  font: 600 var(--d-2)/1.1 var(--sans);
+  letter-spacing: -0.034em;
+  text-wrap: balance;
+}
+.display > span {
+  display: block;
+  color: var(--ink-3);
+}
+.lead {
+  max-width: 56ch;
+  font: 400 var(--t-5) var(--sans);
+  letter-spacing: -0.014em;
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.head {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+  margin-bottom: var(--s-7);
+}
+.soft {
+  color: var(--ink-2);
+  text-wrap: pretty;
+}
+.hint {
+  font: 400 var(--t-2) var(--sans);
+  color: var(--ink-3);
+}
+.logo {
+  display: block;
+  fill: var(--ink);
+}
+.logo .tile {
+  fill: var(--level-1);
+  stroke: var(--line-2);
+  stroke-width: 8px;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  font: 500 var(--t-3) var(--sans);
+  text-decoration-color: var(--line-2);
+  transition: text-decoration-color 0.12s;
+}
+.text-link:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ----------------------------------------------------------------- buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: 36px;
+  padding: var(--s-1) var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--fill-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font: 600 var(--t-3) var(--sans);
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s;
+}
+.btn.big {
+  min-height: 44px;
+  padding-inline: var(--s-5);
+}
+.btn.accent {
+  background: var(--accent);
+  box-shadow: none;
+  color: var(--on-accent);
+}
+.btn.ok {
+  background: var(--ok);
+  box-shadow: none;
+  color: var(--on-ok);
+}
+.btn.ink {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--bg);
+}
+.btn.pill {
+  border-radius: var(--r-full);
+}
+.btn:disabled {
+  opacity: 0.4;
+  pointer-events: none;
+}
+a.btn {
+  transition: background 0.12s, color 0.12s, box-shadow 0.12s, scale 0.12s var(--out);
+}
+a.btn:active {
+  scale: 0.97;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    background: color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+  .btn.accent:hover {
+    background: var(--accent-hot);
+  }
+  .btn.ok:hover {
+    background: var(--ok-hot);
+  }
+  .btn.ink:hover {
+    background: var(--ink-2);
+  }
+}
+/* A finger needs more room than a mouse. */
+@media (pointer: coarse) {
+  .btn {
+    min-height: 44px;
+  }
+}
+
+/* ------------------------------------------------------------ small things */
+.badge {
+  --hue: var(--ink);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  border-radius: 30%;
+  background: color-mix(in oklab, var(--hue) 20%, var(--badge-under, transparent));
+  color: var(--hue);
+}
+[data-theme="light"] .badge {
+  background: color-mix(in oklab, var(--hue) 22%, var(--badge-under, transparent));
+  color: oklch(from var(--hue) 0.45 c h);
+}
+[data-theme="light"] .night .badge {
+  background: color-mix(in oklab, var(--hue) 20%, var(--badge-under, transparent));
+  color: var(--hue);
+}
+[data-agent="claude"] { --hue: var(--agent-claude) }
+[data-agent="codex"] { --hue: var(--agent-codex) }
+[data-agent="antigravity"] { --hue: var(--agent-antigravity) }
+[data-agent="grok"] { --hue: var(--agent-grok) }
+[data-agent="copilot"] { --hue: var(--agent-copilot) }
+[data-agent="gemini"] { --hue: var(--agent-gemini) }
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--s-2);
+  font: 400 var(--t-2) var(--sans);
+  color: var(--ink-3);
+}
+.who b {
+  color: var(--ink-2);
+}
+.sign[data-is="waits"], .sign[data-is="decision"] {
+  color: var(--accent);
+}
+.sign[data-is="works"] {
+  color: var(--ok);
+}
+.sign[data-is="failed"], .sign[data-is="undone"], .sign[data-is="planned"] {
+  color: var(--ink-3);
+}
+.caption {
+  display: flex;
+  align-items: center;
+  height: 40px;
+  padding-left: var(--s-4);
+  font: 400 var(--t-1) var(--sans);
+  color: var(--ink-3);
+}
+.caption span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-right: auto;
+  min-width: 0;
+}
+.caption i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 100%;
+}
+.card {
+  border-radius: var(--r-5);
+  background: var(--level-1);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.glass {
+  background: var(--glass);
+  box-shadow: var(--float), inset 0 1px 0 var(--edge-light);
+  backdrop-filter: blur(24px) saturate(1.4);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass {
+    background: var(--level-2);
+    backdrop-filter: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Windows' own contrast themes drop backgrounds, so what is chosen gets a line, and the signs keep their colours. */
+@media (forced-colors: active) {
+  [aria-selected="true"], [aria-pressed="true"], [data-on].option {
+    outline: 2px solid Highlight;
+  }
+  .btn, .card, .frame, .nav, .menu, .toast {
+    border: 1px solid;
+  }
+  .dot, .badge, .sign, .cart, .added i {
+    forced-color-adjust: none;
+  }
+}
+
+/* The way of the project: a line with a dot for each change and a diamond for each decision. */
+.dot {
+  --size: 10px;
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--r-full);
+  background: var(--ink-3);
+  transition: background 0.12s;
+}
+.dot[data-size="s"] { --size: 8px }
+.dot[data-size="l"] { --size: 12px }
+.dot[data-is="works"] {
+  background: var(--ok);
+}
+.dot[data-is="waits"] {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--under, var(--bg)), 0 0 0 5px var(--accent);
+}
+.dot[data-is="decision"], .dot[data-is="choice"] {
+  --size: 10px;
+  rotate: 45deg;
+  border-radius: 2px;
+}
+.dot[data-is="choice"] {
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--under, var(--bg)), 0 0 0 5px var(--accent);
+}
+.dot[data-is="failed"] {
+  background: var(--ink-3);
+}
+.dot[data-is="undone"], .dot[data-is="planned"] {
+  background: var(--under, var(--bg));
+  box-shadow: inset 0 0 0 2px var(--ink-3);
+}
+.dot[data-is="now"] {
+  --size: 12px;
+  background: var(--ink);
+}
+.dot[data-is="now"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--ink) 18%, transparent);
+}
+/* The only thing on the page that moves by itself, and it stops after two breaths. */
+@media (prefers-reduced-motion: no-preference) {
+  .dot[data-is="now"]::after {
+    animation: breathe 2.4s 1s 2 var(--out);
+  }
+  @keyframes breathe {
+    50% { scale: 1.7; opacity: 0.4 }
+  }
+}

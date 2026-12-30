@@ -1,6 +1,6 @@
 import { hydrateRoot } from "react-dom/client";
+import "./styles/base.css";
 import { App } from "./App";
-import "./styles.css";
 import type { Lang, Text } from "./text/type";
 
 /** Each page ships only its own language. */

@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build && vite build --ssr src/server.tsx --outDir .ssr && node prerender.mjs",
     "preview": "vite preview",
     "test": "playwright test",
+    "tokens": "node scripts/tokens.mjs",
     "publish-site": "npm run build && node publish.mjs"
   },
   "dependencies": {
