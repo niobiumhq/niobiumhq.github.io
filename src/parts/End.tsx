@@ -1,50 +1,41 @@
-import { useInView } from "motion/react";
 import { Languages } from "lucide-react";
-import { useRef } from "react";
 import { type Note, useVisit } from "../lib/visit";
 import { LINKS, RELEASE } from "../links";
 import { type Lang, LANGS, NAMES, type Text } from "../text/type";
 import { Get } from "./Get";
 import { home, remember } from "./Nav";
-import { Logo, Mark, Sign } from "./ui";
+import { Plate } from "./Plate";
+import { Mark, Sign } from "./ui";
 import "./End.css";
 
-/** The last word, and a small file with what the visitor did here. */
+/** One band for each thing a visitor can do here. */
+const LAYERS = [36, 48, 62, 112, 134, 160];
+
+/** The last word, and a plate that is bare until the visitor has done something. */
 export function End({ t }: { t: Text }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.6 });
   const e = t.end;
+  const notes = Object.entries(useVisit().notes);
   return (
     <section className="part end wrap">
-      <div className="card">
-        <div ref={ref}>
-          <Logo size={96} rise={seen} />
-          <h2 className="display">{e.title[0]} <span>{e.title[1]}</span></h2>
-          <p className="lead">{e.lead}</p>
-          <Get t={t.hero} />
-        </div>
-        <Notes t={e.notes} />
+      <div className="last">
+        <h2 className="display">{e.title[0]} <span>{e.title[1]}</span></h2>
+        <div><p className="lead">{e.lead}</p><Get t={t.hero} /></div>
       </div>
+      <aside className="visit" aria-label={e.notes.name}>
+        <Plate layers={LAYERS.map((nm, i) => (i < notes.length ? nm : 0))} />
+        {notes.length ? (
+          <ul>{notes.map(([k, n]) => <li key={k}><Sign is={n.sign} /><span><b>{n.what}</b><small>{says(e.notes, n, k)}</small></span></li>)}</ul>
+        ) : (
+          <div className="blank"><p>{e.notes.empty}</p><a className="text-link" href="#main">{e.notes.try}</a></div>
+        )}
+        <p className="hint"><code>{e.notes.name}</code>{e.notes.tab}</p>
+      </aside>
     </section>
   );
 }
 
-function Notes({ t }: { t: Text["end"]["notes"] }) {
-  const notes = Object.entries(useVisit().notes);
-  const says = (n: Note, key: string) =>
-    key === "decision" ? `${t.chose}. ${n.about}` : key === "undo" ? t.undone : key === "memory" ? t.lost : key === "installer" ? t.real : n.sign === "works" ? t.tried : `${t.sent}: ${n.about}`;
-  return (
-    <aside className="notes" aria-label={t.name}>
-      <p className="path">{t.name}</p>
-      {notes.length ? (
-        <ul>{notes.map(([k, n]) => <li key={k}><Sign is={n.sign} /><span><b>{n.what}</b><small>{says(n, k)}</small></span></li>)}</ul>
-      ) : (
-        <div className="blank"><p>{t.empty}</p><a className="text-link" href="#main">{t.try}</a></div>
-      )}
-      <p className="hint">{t.tab}</p>
-    </aside>
-  );
-}
+const says = (t: Text["end"]["notes"], n: Note, key: string) =>
+  key === "decision" ? `${t.chose}. ${n.about}` : key === "undo" ? t.undone : key === "memory" ? t.lost : key === "installer" ? t.real : n.sign === "works" ? t.tried : `${t.sent}: ${n.about}`;
 
 export const Foot = ({ t, lang }: { t: Text; lang: Lang }) => (
   <footer className="foot wrap">

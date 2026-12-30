@@ -4,7 +4,7 @@ import type { Text } from "../text/type";
 import { Badge, Head, Sign, Who } from "./ui";
 import "./Steps.css";
 
-/** The whole idea in three pictures. They stand still. */
+/** The whole idea in three lines, each with a small picture. They stand still. */
 export function Steps({ t }: { t: Text }) {
   const c = t.desk.checks[1];
   const scenes: ReactNode[] = [
@@ -18,10 +18,9 @@ export function Steps({ t }: { t: Text }) {
       <ol>
         {t.steps.items.map((s, i) => (
           <li key={s.title}>
-            <div className="card act" aria-hidden>{scenes[i]}</div>
-            <i className="dot" data-is={(["waits", "works", "now"] as const)[i]} aria-hidden />
             <h3>{s.title}</h3>
             <p className="soft">{s.text}</p>
+            <div className="act" aria-hidden>{scenes[i]}</div>
           </li>
         ))}
       </ol>

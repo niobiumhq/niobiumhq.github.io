@@ -1,0 +1,22 @@
+/* Brushed metal. The plain bands are for browsers that can't draw it, and for the moment before they do. */
+.plate {
+  position: relative;
+  overflow: clip;
+  background: var(--bands);
+  forced-color-adjust: none;
+}
+.plate canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.plate:not([data-drawn="true"]) canvas {
+  visibility: hidden;
+}
+/* The metal starts bare and its layers grow, so the colours aren't shown before that. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .plate:not([data-drawn]) {
+    background: var(--bare);
+  }
+}

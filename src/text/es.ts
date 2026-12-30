@@ -8,7 +8,7 @@ export default {
   skip: "Ir al contenido",
   nav: { main: "Navegación principal", how: "Cómo funciona", faq: "Preguntas", source: "Código fuente", language: "Idioma", menu: "Menú", get: "Descargar" },
   hero: {
-    title: ["Tus agentes de IA {agents} olvidan.", "Tu proyecto {niobium} recuerda."],
+    title: ["Tus agentes de IA olvidan.", "Tu proyecto recuerda."],
     works: "Funciona con",
     lead: "Los agentes anotan en una carpeta de tu proyecto qué ha cambiado, qué has decidido y qué no ha funcionado. El siguiente lo lee y continúa.",
     get: "Descargar para Windows",
@@ -19,6 +19,8 @@ export default {
     phone: "Niobium es una aplicación de Windows, así que la querrás en tu ordenador.",
     other: "Por ahora Niobium solo funciona en Windows. Aun así, puedes probarlo aquí abajo.",
     sample: "Haz clic sin miedo. Bean Garden es un proyecto de ejemplo.",
+    stripes: "Cada franja detrás de la ventana es un paso del proyecto. Las tres últimas siguen sin color hasta que respondas.",
+    metal: "El niobio es un metal sin pigmento. Sobre él crece una película transparente, y con cada capa cambia el color. Tu proyecto crece igual, nota a nota.",
     started: "La descarga está empezando. Windows te preguntará.",
     show: "Dónde hacer clic",
     close: "Cerrar",

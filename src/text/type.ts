@@ -3,7 +3,7 @@ export type Lang = (typeof LANGS)[number];
 export const NAMES: Record<Lang, string> = { en: "English", pl: "Polski", de: "Deutsch", es: "Español" };
 
 export type Check = { who: string; when: string; title: string; what: string; steps: string[] };
-/** A headline in two tones: a bright start and a quieter rest. */
+/** A headline on two lines. */
 export type Two = [string, string];
 
 /** Everything the page says. A language that misses a line doesn't compile. */
@@ -14,7 +14,7 @@ export type Text = {
   skip: string;
   nav: { main: string; how: string; faq: string; source: string; language: string; menu: string; get: string };
   hero: {
-    /** `{agents}` and `{niobium}` stand where the marks go. */
+    /** What agents do, set thin, and what the project does, set bold. */
     title: Two;
     works: string;
     lead: string;
@@ -26,6 +26,8 @@ export type Text = {
     phone: string;
     other: string;
     sample: string;
+    stripes: string;
+    metal: string;
     started: string;
     show: string;
     close: string;

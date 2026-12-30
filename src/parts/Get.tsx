@@ -21,9 +21,9 @@ export function Get({ t, see }: { t: Text["hero"]; see?: string }) {
   return (
     <div className="get">
       <div>
-        <Button big tone="ink" className="pill on-phone" icon={sent ? Check : Laptop} onClick={send}>{sent ? t.sent : t.send}</Button>
-        <a className="btn big pill load" href={LINKS.download} onClick={started}><Windows size={16} />{t.get}</a>
-        {see && <a className="btn big pill off-phone" href={see}>{t.see}</a>}
+        <Button big tone="ink" className="on-phone" icon={sent ? Check : Laptop} onClick={send}>{sent ? t.sent : t.send}</Button>
+        <a className="btn big load" href={LINKS.download} onClick={started}><Windows size={16} />{t.get}</a>
+        {see && <a className="btn big off-phone" href={see}>{t.see}</a>}
       </div>
       <p className="hint on-phone">{t.phone}</p>
       <p className="hint on-other">{t.other}</p>

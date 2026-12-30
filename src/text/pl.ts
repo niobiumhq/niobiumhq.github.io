@@ -8,7 +8,7 @@ const text = {
   skip: "Przejdź do treści",
   nav: { main: "Nawigacja główna", how: "Jak to działa", faq: "Pytania", source: "Kod źródłowy", language: "Język", menu: "Menu", get: "Pobierz" },
   hero: {
-    title: ["Agenci AI {agents} zapominają.", "Twój projekt {niobium} pamięta."],
+    title: ["Agenci AI zapominają.", "Twój projekt pamięta."],
     works: "Działa z",
     lead: "Agenci zapisują w folderze projektu, co się zmieniło, co zostało ustalone i co się nie udało. Następny to czyta i pracuje dalej.",
     get: "Pobierz dla Windows",
@@ -19,6 +19,8 @@ const text = {
     phone: "Niobium to aplikacja dla Windows, więc przyda się na komputerze.",
     other: "Niobium działa na razie tylko w Windows. Poniżej i tak można je wypróbować.",
     sample: "Śmiało, klikaj. Bean Garden to przykładowy projekt.",
+    stripes: "Każdy pas za oknem to jeden krok projektu. Ostatnie trzy są surowe, dopóki nie odpowiesz.",
+    metal: "Niob to metal bez barwnika. Narasta na nim przezroczysta powłoka, a z każdą warstwą zmienia się kolor. Twój projekt rośnie tak samo, notatka po notatce.",
     started: "Pobieranie się zaczyna. Windows o nie zapyta.",
     show: "Co kliknąć",
     close: "Zamknij",

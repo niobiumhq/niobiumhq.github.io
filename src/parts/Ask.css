@@ -1,41 +1,103 @@
-.bento {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: var(--s-5);
+/* On the left the questions, on the right one stage for all the answers. On a narrow screen each answer opens under its question. */
+.asked {
+  position: relative;
 }
-.tile {
-  grid-column: span 2;
+.stage-metal {
+  display: none;
+}
+.question {
+  border-top: 1px solid var(--line-2);
+}
+.question:last-child {
+  border-bottom: 1px solid var(--line-2);
+}
+.question h3 button {
+  width: 100%;
+  padding-block: var(--s-5);
+  font: 560 var(--d-3)/1.12 var(--show);
+  letter-spacing: -0.018em;
+  color: var(--ink-3);
+  text-wrap: balance;
+  transition: color 0.12s;
+}
+.question h3 button:hover, .question[data-on] h3 button {
+  color: var(--ink);
+}
+.fold {
   display: grid;
-  grid-template-rows: 1fr auto auto auto;
-  justify-items: start;
-  padding: var(--s-5);
+  grid-template-rows: 0fr;
+  visibility: hidden;
+}
+.fold > div {
+  min-height: 0;
   overflow: clip;
 }
-.tile[data-tile="away"], .tile[data-tile="undo"] {
-  grid-column: span 3;
+.question[data-on] .fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
 }
-.tile h3 {
-  font: 600 var(--t-5) var(--sans);
-  letter-spacing: -0.018em;
-  text-wrap: balance;
-}
-.tile > .soft {
-  max-width: 52ch;
-  margin-block: var(--s-1) var(--s-2);
+.fold .soft {
+  max-width: 48ch;
   font: 400 var(--t-3) var(--sans);
 }
-.tile .text-link {
-  margin-bottom: calc(-1 * var(--s-2));
+.fold .text-link {
+  margin-block: var(--s-2) var(--s-4);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fold {
+    transition: grid-template-rows 0.34s var(--out), visibility 0.34s;
+  }
 }
 .scene {
   --sign-in: var(--level-1);
-  width: 100%;
-  min-height: 144px;
+  display: none;
+  place-items: center;
   margin-bottom: var(--s-5);
+  padding: var(--s-5) var(--s-4);
+  border-radius: var(--r-2);
+  background: var(--level-1);
   font: 400 var(--t-3) var(--sans);
 }
-.tile[data-tile="away"] .scene, .tile[data-tile="undo"] .scene {
-  min-height: 308px;
+.question[data-on] .scene {
+  display: grid;
+}
+.scene > div {
+  width: min(100%, 440px);
+}
+@media (scripting: none) {
+  .fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+  .scene {
+    display: grid;
+  }
+}
+@media (min-width: 961px) and (scripting: enabled) {
+  .asked {
+    min-height: 560px;
+    padding-right: calc(50% + var(--s-6));
+  }
+  /* The answer is a small window on the metal, and another question gives the metal another colour. */
+  .stage-metal {
+    display: block;
+  }
+  .stage-metal, .scene {
+    position: absolute;
+    inset: 0 0 0 calc(50% + var(--s-6));
+  }
+  .scene {
+    margin: 0;
+    padding: var(--s-7);
+    background: none;
+  }
+  .scene > div {
+    width: 100%;
+    padding: var(--s-5);
+    border-radius: var(--r-2);
+    background: var(--level-1);
+    box-shadow: 0 0 0 1px oklch(0 0 0 / 0.4), 0 2px 6px oklch(0 0 0 / 0.35), 0 32px 56px -24px oklch(0 0 0 / 0.75);
+  }
 }
 .scene small {
   display: block;
@@ -44,7 +106,6 @@
 /* While you were away: the message opens into what it is about. */
 .away {
   position: relative;
-  height: 100%;
 }
 .toast-win {
   position: relative;
@@ -82,8 +143,6 @@
   padding: 6px var(--s-3);
   border-radius: var(--r-3);
   background: var(--fill);
-}
-.away li {
 }
 .away li > span, .rows li > span {
   flex: 1;
@@ -164,8 +223,6 @@
   border-bottom: 2px solid var(--red-line);
   font-weight: 500;
 }
-.line span {
-}
 .line small {
   display: flex;
   align-items: center;
@@ -198,20 +255,20 @@
   margin-top: var(--s-1);
 }
 
-/* Every scene stands finished. Under a mouse or a finger it plays once, from its beginning. */
+/* A scene plays once when its question opens. */
 @media (prefers-reduced-motion: no-preference) {
-  .tile[data-on] :is(.toast-win, .away li, .roots li, .line span, .line small, .tried > span) {
+  .question[data-on] :is(.toast-win, .away li, .roots li, .line span, .line small, .tried > span) {
     animation: play 0.34s var(--out) backwards;
   }
-  .tile[data-on] .toast-win { --from: 0 56px }
-  .tile[data-on] .away li { --from: 0 -24px; --clear: 0; animation-delay: 0.16s }
-  .tile[data-on] .away li:nth-child(2) { animation-delay: 0.2s }
-  .tile[data-on] .away li:nth-child(3) { animation-delay: 0.24s }
-  .tile[data-on] .roots li { --from: 0 -8px; --clear: 0 }
-  .tile[data-on] .roots li + li { animation-delay: 0.08s }
-  .tile[data-on] .line span { --from: 0 -56px; animation-duration: 0.5s }
-  .tile[data-on] .line small { --clear: 0; animation-delay: 0.36s }
-  .tile[data-on] .tried > span { --from: 0 16px; --clear: 0; animation-delay: 0.16s }
+  .question[data-on] .toast-win { --from: 0 56px }
+  .question[data-on] .away li { --from: 0 -24px; --clear: 0; animation-delay: 0.16s }
+  .question[data-on] .away li:nth-child(2) { animation-delay: 0.2s }
+  .question[data-on] .away li:nth-child(3) { animation-delay: 0.24s }
+  .question[data-on] .roots li { --from: 0 -8px; --clear: 0 }
+  .question[data-on] .roots li + li { animation-delay: 0.08s }
+  .question[data-on] .line span { --from: 0 -56px; animation-duration: 0.5s }
+  .question[data-on] .line small { --clear: 0; animation-delay: 0.36s }
+  .question[data-on] .tried > span { --from: 0 16px; --clear: 0; animation-delay: 0.16s }
   @keyframes play {
     from { translate: var(--from, 0 0); opacity: var(--clear, 1) }
   }
@@ -224,7 +281,7 @@
   max-height: calc(100dvh - 32px);
   padding: 0;
   border: 0;
-  border-radius: var(--r-4);
+  border-radius: var(--r-2);
   background: var(--level-1);
   color: var(--ink);
   box-shadow: var(--float);
@@ -265,30 +322,9 @@
   overflow: clip;
   object-fit: cover;
   object-position: top;
-  border-radius: var(--r-5);
-}
-@media (max-width: 1040px) {
-  .bento {
-    grid-template-columns: 1fr 1fr;
-  }
-  .tile, .tile[data-tile] {
-    grid-column: span 1;
-  }
-  .tile[data-tile="away"] {
-    grid-column: 1 / -1;
-  }
+  border-radius: var(--r-2);
 }
 @media (max-width: 720px) {
-  .bento {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--s-4);
-  }
-  .tile, .tile .scene {
-    min-height: 0;
-  }
-  .tile {
-    padding: var(--s-4) var(--s-4) var(--s-5);
-  }
   .peek > div {
     padding: var(--s-4);
   }

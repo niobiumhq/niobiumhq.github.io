@@ -6,7 +6,7 @@ test.use({ viewport: { width: 1200, height: 630 }, colorScheme: "dark" });
 
 test("preview", async ({ page }) => {
   await page.goto("/");
-  await page.addStyleTag({ content: ".nav, .hero .get, .facts, .works-with { display: none } .hero { padding-top: 56px } .demo { margin-top: 48px }" });
-  await page.waitForTimeout(1500);
+  await page.addStyleTag({ content: ".nav, .opening .lead, .offer-it { display: none } .opening { padding-top: 56px } .bench { margin-top: 48px; padding-top: 120px }" });
+  await page.waitForTimeout(3000);
   await page.screenshot({ path: "public/preview.png" });
 });

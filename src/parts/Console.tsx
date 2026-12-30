@@ -5,7 +5,9 @@ import { spring } from "../lib/motion";
 import { useVisit } from "../lib/visit";
 import { AGENTS } from "../marks";
 import type { Text } from "../text/type";
-import { Badge, Button, Logo } from "./ui";
+import { bands } from "../lib/film";
+import { PROJECT } from "./Plate";
+import { Badge, Button, Logo, Mark } from "./ui";
 import "./Console.css";
 
 /** How far the memory stands out of its slot, and how far a hand must pull to mean it. */
@@ -35,14 +37,14 @@ export function Console({ t: c }: { t: Text["console"] }) {
     <section className="part wrap">
       <header className="head">
         <h2 className="display">
-          {c.before} <Name name={name} plain={c.any} /> <span>{c.after}</span>
+          {c.before} <Name name={name} plain={c.any} /><span>{c.after}</span>
         </h2>
         <p className="lead">{c.lead}</p>
       </header>
-      <div className="console card" role="group" aria-label={c.label}>
+      <div className="console" role="group" aria-label={c.label}>
         <div className="keys">
           {AGENTS.map(([k, n], i) => (
-            <button key={k} type="button" className="key" aria-pressed={agent === i} onClick={() => press(i)}><Badge name={k} size={36} /><b>{n}</b></button>
+            <button key={k} type="button" className="key" data-agent={k} aria-pressed={agent === i} onClick={() => press(i)}><Mark name={k} size={32} /><b>{n}</b></button>
           ))}
         </div>
         <div className="bay">
@@ -84,6 +86,7 @@ function Cartridge({ label, memory, plug }: { label: string; memory: boolean; pl
         else void settle(memory);
       }}>
       <Logo size={32} /><span><b>{label}</b><small>niobium/</small></span>
+      <i className="film" style={{ background: bands(PROJECT) }} />
       <i className="pins" />
     </motion.div>
   );

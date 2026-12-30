@@ -1,80 +1,66 @@
-.end > .card {
+.last {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  align-items: center;
-  gap: var(--s-7);
-  padding: clamp(24px, 5vw, 64px);
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--s-6) var(--s-8);
 }
-.end .card > div:first-child {
+.last .display {
+  margin-left: -0.05em;
+  font-size: var(--d-1);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+.last > div {
   display: grid;
   justify-items: start;
-  gap: var(--s-4);
+  gap: var(--s-5);
 }
-.end .get {
-  margin-top: var(--s-3);
-}
-.end .logo {
-  overflow: visible;
-}
-/* The three bars rise into place once. */
-@media (prefers-reduced-motion: no-preference) {
-  .logo[data-rise] > :not(.tile) {
-    transition: translate 0.34s var(--out), opacity 0.22s;
-  }
-  .logo[data-rise] > :nth-child(3) { transition-delay: 0.08s }
-  .logo[data-rise] > :nth-child(4) { transition-delay: 0.16s }
-  .logo[data-rise="false"] > :not(.tile) {
-    translate: 0 160px;
-    opacity: 0;
-  }
-}
-@media (scripting: none) {
-  .logo[data-rise] > :not(.tile) {
-    translate: none !important;
-    opacity: 1 !important;
-  }
-}
-.notes {
-  --sign-in: var(--level-2);
-  display: grid;
-  align-content: start;
-  min-height: 280px;
-  border-radius: var(--r-3);
-  background: var(--level-2);
-  box-shadow: 0 0 0 1px var(--line);
+.visit {
+  margin-top: var(--s-7);
   font: 400 var(--t-3) var(--sans);
 }
-.notes .path {
-  padding: var(--s-3) var(--s-4);
-  border-bottom: 1px solid var(--line);
-  font: 500 var(--t-2) var(--code);
-  color: var(--ink-3);
+.visit .plate {
+  height: clamp(160px, 22vw, 300px);
 }
-.notes ul {
+/* Each note stands under its own band. */
+.visit ul {
   display: grid;
-  gap: var(--s-3);
-  padding: var(--s-4);
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin-top: var(--s-4);
 }
-.notes li {
-  display: flex;
-  gap: var(--s-3);
+.visit li {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+  padding-right: var(--s-4);
 }
-.notes li .sign {
-  margin-top: var(--s-1);
-}
-.notes li b {
+.visit li b {
+  display: block;
   font-weight: 500;
+  overflow-wrap: anywhere;
 }
-.notes small {
+.visit small {
   display: block;
 }
 .blank {
-  padding: var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  margin-top: var(--s-4);
+}
+.blank p {
+  max-width: 60ch;
   color: var(--ink-2);
 }
-.notes .hint {
-  align-self: end;
-  padding: 0 var(--s-4) var(--s-4);
+.visit .hint {
+  margin-top: var(--s-5);
+}
+.visit code {
+  margin-right: var(--s-3);
+  font: 400 var(--t-2) var(--code);
+  color: var(--ink-2);
 }
 .foot {
   display: grid;
@@ -114,7 +100,19 @@
   }
 }
 @media (max-width: 960px) {
-  .end > .card {
+  .last {
     grid-template-columns: minmax(0, 1fr);
+  }
+  .visit ul {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .visit li {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--s-3);
+    padding: 0;
+  }
+  .visit li .sign {
+    margin-top: var(--s-1);
   }
 }

@@ -8,7 +8,7 @@ export default {
   skip: "Skip to the content",
   nav: { main: "Main navigation", how: "How it works", faq: "Questions", source: "Source code", language: "Language", menu: "Menu", get: "Download" },
   hero: {
-    title: ["Your AI agents {agents} forget.", "Your project {niobium} remembers."],
+    title: ["Your AI agents forget.", "Your project remembers."],
     works: "Works with",
     lead: "Agents write down what changed, what you decided and what failed, in a folder inside your project. The next one reads it and carries on.",
     get: "Download for Windows",
@@ -19,6 +19,8 @@ export default {
     phone: "Niobium is a Windows app, so you'll want this on your computer.",
     other: "Niobium runs only on Windows for now. You can still try it below.",
     sample: "Go ahead and click. Bean Garden is a sample project.",
+    stripes: "Each stripe behind the window is one step of the project. The last three are bare until you answer.",
+    metal: "The metal niobium has no pigment. A clear film grows on it, and with every layer the colour changes. Your project grows the same way, one note at a time.",
     started: "Your download is starting. Windows will ask about it.",
     show: "What to click",
     close: "Close",

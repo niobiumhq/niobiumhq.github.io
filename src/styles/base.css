@@ -3,12 +3,22 @@
 @import "./tokens.css";
 
 :root {
-  /* Headlines are read from further away here than in the app. */
-  --d-1: clamp(38px, 5.4vw, 68px);
-  --d-2: clamp(32px, 4.2vw, 52px);
+  /* Headlines are read from further away here than in the app, and they have their own voice. */
+  --show: "Archivo Niobium", "Archivo Stand-in", var(--sans);
+  --d-1: clamp(43px, 7.7vw, 116px);
+  --d-2: clamp(34px, 4.6vw, 66px);
+  --d-3: clamp(24px, 2.3vw, 32px);
   --edge: clamp(16px, 4vw, 48px);
-  --gap: clamp(96px, 12vw, 168px);
-  --bar: 52px;
+  --gap: clamp(96px, 13vw, 200px);
+  --bar: 60px;
+  --wide: 1200px;
+}
+@media (min-width: 1920px) and (min-height: 1000px) {
+  :root {
+    --wide: 1440px;
+    --d-1: 140px;
+    --d-2: 76px;
+  }
 }
 * {
   box-sizing: border-box;
@@ -99,7 +109,7 @@ svg {
 }
 .wrap {
   width: 100%;
-  max-width: calc(1200px + 2 * var(--edge));
+  max-width: calc(var(--wide) + 2 * var(--edge));
   margin-inline: auto;
   padding-inline: var(--edge);
 }
@@ -107,13 +117,12 @@ svg {
   padding-top: var(--gap);
 }
 .display {
-  font: 600 var(--d-2)/1.1 var(--sans);
-  letter-spacing: -0.034em;
+  font: 620 var(--d-2)/1.02 var(--show);
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
 .display > span {
   display: block;
-  color: var(--ink-3);
 }
 .lead {
   max-width: 56ch;
@@ -124,9 +133,18 @@ svg {
 }
 .head {
   display: grid;
-  justify-items: start;
-  gap: var(--s-4);
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  align-items: end;
+  gap: var(--s-4) var(--s-8);
   margin-bottom: var(--s-7);
+}
+.head .display {
+  margin-left: -0.04em;
+}
+@media (max-width: 960px) {
+  .head {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .soft {
   color: var(--ink-2);
@@ -166,7 +184,7 @@ svg {
   gap: var(--s-2);
   min-height: 36px;
   padding: var(--s-1) var(--s-4);
-  border-radius: var(--r-3);
+  border-radius: var(--r-2);
   background: var(--fill-2);
   box-shadow: inset 0 0 0 1px var(--line);
   font: 600 var(--t-3) var(--sans);
@@ -192,9 +210,6 @@ svg {
   background: var(--ink);
   box-shadow: none;
   color: var(--bg);
-}
-.btn.pill {
-  border-radius: var(--r-full);
 }
 .btn:disabled {
   opacity: 0.4;
@@ -293,7 +308,7 @@ a.btn:active {
   height: 100%;
 }
 .card {
-  border-radius: var(--r-5);
+  border-radius: var(--r-2);
   background: var(--level-1);
   box-shadow: inset 0 0 0 1px var(--line);
 }

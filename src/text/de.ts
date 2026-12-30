@@ -8,7 +8,7 @@ export default {
   skip: "Zum Inhalt springen",
   nav: { main: "Hauptnavigation", how: "So funktioniert es", faq: "Fragen", source: "Quellcode", language: "Sprache", menu: "Menü", get: "Download" },
   hero: {
-    title: ["KI-Agenten {agents} vergessen.", "Dein Projekt {niobium} nicht."],
+    title: ["KI-Agenten vergessen.", "Dein Projekt nicht."],
     works: "Funktioniert mit",
     lead: "Agenten halten in einem Ordner in deinem Projekt fest, was sich geändert hat, was du entschieden hast und was nicht geklappt hat. Der nächste liest das und macht weiter.",
     get: "Für Windows herunterladen",
@@ -19,6 +19,8 @@ export default {
     phone: "Niobium ist eine App für Windows, du brauchst sie also am Computer.",
     other: "Niobium läuft bisher nur unter Windows. Ausprobieren kannst du es unten trotzdem.",
     sample: "Klick ruhig. Bean Garden ist ein Beispielprojekt.",
+    stripes: "Jeder Streifen hinter dem Fenster ist ein Schritt des Projekts. Die letzten drei bleiben blank, bis du antwortest.",
+    metal: "Das Metall Niob hat kein Pigment. Auf ihm wächst ein klarer Film, und mit jeder Schicht ändert sich die Farbe. Dein Projekt wächst genauso, Notiz für Notiz.",
     started: "Der Download beginnt. Windows wird nachfragen.",
     show: "Was du anklickst",
     close: "Schließen",

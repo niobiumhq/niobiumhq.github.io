@@ -1,3 +1,38 @@
+/* Archivo for headlines, narrowed a little and cut down to the letters of EN, PL, DE and ES. SIL Open Font License, see public/archivo-licence.txt. */
+@font-face {
+  font-family: "Archivo Niobium";
+  font-display: swap;
+  font-weight: 250 700;
+  src: url("./fonts/archivo-latin.woff2") format("woff2-variations");
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201E, U+2026;
+}
+@font-face {
+  font-family: "Archivo Niobium";
+  font-display: swap;
+  font-weight: 250 700;
+  src: url("./fonts/archivo-latin-ext.woff2") format("woff2-variations");
+  unicode-range: U+104-107, U+118-119, U+141-144, U+15A-15B, U+179-17C;
+}
+/* Arial at Archivo's width and height, so no line breaks anew when the real letters arrive. */
+@font-face {
+  font-family: "Archivo Stand-in";
+  font-weight: 250 500;
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 90.2%;
+  ascent-override: 97.3%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Archivo Stand-in";
+  font-weight: 501 700;
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Roboto Bold");
+  size-adjust: 90.2%;
+  ascent-override: 97.3%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+
 /* Only the Inter subsets needed for EN, PL, DE and ES, with the optical size axis the app uses. */
 @font-face {
   font-family: "Inter Variable";

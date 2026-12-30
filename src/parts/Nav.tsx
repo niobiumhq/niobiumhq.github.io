@@ -13,7 +13,7 @@ export const remember = (l: Lang) => {
   } catch {}
 };
 
-/** A glass pill over the page. It gets denser when something passes under it. */
+/** A plain bar on the page's own grid. It gets a line when something passes under it. */
 export function Nav({ lang, t }: { lang: Lang; t: Text }) {
   const [night, setNight] = useState(false);
   const [under, setUnder] = useState(false);
@@ -22,7 +22,7 @@ export function Nav({ lang, t }: { lang: Lang; t: Text }) {
   const started = useContext(Started);
   useEffect(() => {
     // The bar takes the night material while the past is under it.
-    const seen = new IntersectionObserver(([e]) => setNight(e.isIntersecting), { rootMargin: "-40px 0px -93% 0px" });
+    const seen = new IntersectionObserver(([e]) => setNight(e.isIntersecting), { rootMargin: "-30px 0px -94% 0px" });
     seen.observe(document.querySelector(".past")!);
     // The button here gets its full colour when the big one has left, so there is only one loud button at a time.
     const gone = new IntersectionObserver(([e]) => setOffer(!e.isIntersecting && e.boundingClientRect.top < 0));
@@ -42,13 +42,15 @@ export function Nav({ lang, t }: { lang: Lang; t: Text }) {
     <header>
       <i className="top-edge" />
       <div className={`nav${night ? " night" : ""}`} data-under={under || undefined}>
+        <div className="wrap">
         <a className="name" href={home(lang)}><Logo size={28} />Niobium</a>
         <nav aria-label={t.nav.main}>{links}</nav>
         <button type="button" className="opener" popoverTarget="menu">
           <span className="wide"><span className="sr">{t.nav.language}: </span>{NAMES[lang]}<ChevronDown size={16} strokeWidth={1.75} aria-hidden /></span>
           <span className="narrow"><Menu size={20} strokeWidth={1.75} aria-hidden />{t.nav.menu}</span>
         </button>
-        <a className="btn pill offer" data-loud={offer || undefined} href={LINKS.download} onClick={started}><Windows size={14} />{t.nav.get}</a>
+        <a className="btn offer" data-loud={offer || undefined} href={LINKS.download} onClick={started}><Windows size={14} />{t.nav.get}</a>
+        </div>
       </div>
       <div id="menu" popover="auto" ref={menu} className="menu glass" onClick={(e) => (e.target as Element).closest("a") && menu.current!.hidePopover()}>
         <nav className="narrow" aria-label={t.nav.menu}>{links}</nav>

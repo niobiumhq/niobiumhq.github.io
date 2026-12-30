@@ -1,137 +1,124 @@
-.hero {
-  --mood: var(--accent);
-  position: relative;
-  padding-top: calc(var(--bar) + clamp(56px, 7vw, 88px));
-  transition: --mood 0.8s;
-}
-.hero[data-done] {
-  --mood: var(--ok);
-}
-/* The app's light: blue while something waits for you, green when nothing does. */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1100px;
-  background: radial-gradient(56% 60% at 50% 34%, color-mix(in oklab, var(--mood) var(--aura), transparent), transparent);
-  pointer-events: none;
-}
-.hero > .wrap {
-  position: relative;
+.opening {
   display: grid;
-  justify-items: center;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  align-items: end;
+  gap: var(--s-7) var(--s-6);
+  padding-top: calc(var(--bar) + clamp(48px, 7vw, 104px));
 }
-.giant {
+.opening h1 {
+  grid-column: 1 / -1;
+  margin-left: -0.05em;
   font-size: var(--d-1);
-  line-height: 1.12;
-  letter-spacing: -0.042em;
-  text-align: center;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
 }
-.giant > span {
-  color: inherit;
+/* What is forgotten loses its weight, once. On a narrow screen the lines would break anew meanwhile, so there it is thin from the start. */
+.opening .thin {
+  font-weight: 280;
 }
-.held {
-  white-space: nowrap;
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .opening .thin {
+    animation: forget 1.6s 0.5s cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  }
+  @keyframes forget {
+    from { font-weight: 660 }
+  }
 }
-.fan, .steps-tile {
-  display: inline-flex;
-  vertical-align: -0.17em;
+.opening .lead {
+  max-width: 44ch;
 }
-.fan {
-  vertical-align: 0.03em;
-  --badge-under: var(--bg);
-  margin-inline: 0.05em 0.08em;
-}
-.fan .badge {
-  box-shadow: 0 0 0 0.05em var(--bg);
-  transition: translate 0.34s var(--out), rotate 0.34s var(--out);
-}
-.fan .badge + .badge {
-  margin-left: -0.3em;
-}
-.steps-tile .logo {
-  scale: 1.1;
-  margin-inline: 0.04em;
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .giant:hover .fan .badge:first-child { translate: -0.1em 0.03em; rotate: -8deg }
-  .giant:hover .fan .badge:last-child { translate: 0.1em 0.03em; rotate: 8deg }
-}
-.hero .lead {
-  max-width: 54ch;
-  margin-top: var(--s-5);
-  font: 400 var(--t-4) var(--sans);
-  text-align: center;
-  text-wrap: balance;
-}
-.hero .get {
-  justify-items: center;
-  margin-top: var(--s-6);
-  text-align: center;
-}
-.hero .get > div {
-  justify-content: center;
+.offer-it {
+  display: grid;
+  justify-items: end;
+  gap: var(--s-4);
 }
 .facts {
   display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  margin-top: var(--s-4);
+  gap: 0 var(--s-5);
   font: 400 var(--t-2) var(--sans);
   color: var(--ink-3);
-}
-.facts li + li::before {
-  content: "·";
-  margin-inline: var(--s-2);
 }
 .facts a {
   text-decoration-color: var(--line-2);
 }
-.works-with {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: var(--s-2) var(--s-5);
-  margin-top: var(--s-6);
-  font: 500 var(--t-2) var(--sans);
+
+/* The metal lies across the whole page, and the window stands on it. */
+.bench {
+  position: relative;
+  margin-top: clamp(48px, 5vw, 72px);
+  padding-top: clamp(96px, 15vw, 216px);
+}
+.bench > .plate {
+  position: absolute;
+  inset: 0 0 clamp(72px, 9vw, 136px);
+}
+.bench > .wrap {
+  position: relative;
+}
+.below {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--s-6) var(--s-8);
+  margin-top: var(--s-7);
+  font: 400 var(--t-3) var(--sans);
   color: var(--ink-2);
 }
-.works-with > p {
+.works-with h2 {
   color: var(--ink-3);
 }
 .works-with ul {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--s-2) var(--s-5);
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--s-3) var(--s-6);
+  margin-top: var(--s-3);
 }
 .works-with li {
   display: flex;
   align-items: center;
-  gap: var(--s-2);
+  gap: var(--s-3);
+  font: 500 var(--t-4) var(--sans);
+  color: var(--ink);
+  white-space: nowrap;
 }
-.sample {
-  margin-top: var(--s-5);
-  font: 400 var(--t-3) var(--sans);
-  color: var(--ink-3);
-  text-align: center;
+.metal {
+  padding-top: var(--gap);
+  font: 280 var(--d-2)/1.12 var(--show);
+  letter-spacing: -0.022em;
+  text-wrap: pretty;
 }
-@media (max-width: 1040px) {
-  .works-with {
-    flex-direction: column;
+@media (max-width: 960px) {
+  .opening, .below {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .opening {
+    gap: var(--s-6);
+  }
+  .offer-it {
+    justify-items: start;
   }
 }
+@media (max-width: 560px) {
+  .works-with ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-3);
+  }
+  .works-with li {
+    gap: var(--s-2);
+    font: 500 var(--t-3) var(--sans);
+    white-space: normal;
+  }
+}
+/* On a phone the metal still shows at the foot of the first screen. */
 @media (max-width: 480px) {
-  .facts {
-    gap: 0 var(--s-4);
+  .opening {
+    gap: var(--s-5);
+    padding-top: calc(var(--bar) + var(--s-6));
   }
-  .facts li:last-child, .facts li::before {
+  .facts li:last-child {
     display: none;
   }
-  .works-with ul {
-    display: grid;
-    grid-template-columns: auto auto;
-    gap: var(--s-2) var(--s-5);
+  .bench {
+    margin-top: var(--s-6);
   }
 }

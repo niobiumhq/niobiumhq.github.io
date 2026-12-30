@@ -1,6 +1,3 @@
-:root {
-  --nav: min(100% - 2 * var(--s-3), 920px);
-}
 .top-edge {
   position: absolute;
   top: 0;
@@ -10,30 +7,23 @@
 .nav {
   position: fixed;
   z-index: 40;
-  inset: var(--s-3) 0 auto;
+  inset: 0 0 auto;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: 0 1px 0 transparent;
+  transition: background 0.12s, box-shadow 0.12s, color 0.12s;
+}
+.nav.night {
+  --bg: var(--past);
+}
+.nav[data-under] {
+  box-shadow: 0 1px 0 var(--line);
+}
+.nav > .wrap {
   display: flex;
   align-items: center;
   gap: var(--s-1);
-  width: var(--nav);
   height: var(--bar);
-  margin-inline: auto;
-  padding-inline: var(--s-3) var(--s-2);
-  border-radius: var(--r-full);
-  background: var(--glass-side);
-  box-shadow: 0 0 0 1px var(--line), inset 0 1px 0 var(--edge-light);
-  color: var(--ink);
-  backdrop-filter: blur(24px) saturate(1.4);
-  transition: background 0.12s, box-shadow 0.12s, color 0.12s;
-}
-.nav[data-under] {
-  background: color-mix(in oklab, var(--glass) 94%, transparent);
-  box-shadow: var(--float), inset 0 1px 0 var(--edge-light);
-}
-@media (prefers-reduced-transparency: reduce) {
-  .nav, .nav[data-under] {
-    background: var(--level-2);
-    backdrop-filter: none;
-  }
 }
 .nav a, .menu a {
   text-decoration: none;
@@ -81,12 +71,12 @@
 }
 .menu {
   position: fixed;
-  inset: calc(var(--s-3) + var(--bar) + var(--s-2)) max(var(--s-3), calc(50% - 460px)) auto auto;
+  inset: calc(var(--bar) + var(--s-1)) max(var(--edge), calc(50% - var(--wide) / 2)) auto auto;
   width: 240px;
   margin: 0;
   padding: var(--s-2);
   border: 0;
-  border-radius: var(--r-4);
+  border-radius: var(--r-2);
   color: var(--ink);
   opacity: 0;
   translate: 0 -8px;

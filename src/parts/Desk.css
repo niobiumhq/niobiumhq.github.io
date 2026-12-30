@@ -1,22 +1,6 @@
 .demo {
   width: 100%;
-  margin-top: var(--s-7);
   font: 400 var(--t-3) var(--sans);
-}
-/* The window stands up while it comes into view. */
-@media (min-width: 960px) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    .frame {
-      transform-origin: 50% 0;
-      animation: stand linear both;
-      animation-timeline: scroll(root);
-      animation-range: 0 360px;
-    }
-    @keyframes stand {
-      from { transform: perspective(1800px) rotateX(9deg) scale(0.97) }
-      to { transform: perspective(1800px) }
-    }
-  }
 }
 .frame {
   --under: var(--level-1);
@@ -24,12 +8,12 @@
   position: relative;
   display: grid;
   grid-template-columns: 208px minmax(0, 1fr);
-  border-radius: var(--r-4);
+  border-radius: var(--r-2);
   background: var(--level-1);
-  box-shadow: 0 0 0 1px var(--line-2), 0 32px 80px -24px oklch(0 0 0 / 0.5), 0 0 96px -16px color-mix(in oklab, var(--mood) 32%, transparent);
+  box-shadow: 0 0 0 1px oklch(0 0 0 / 0.5), 0 2px 6px oklch(0 0 0 / 0.4), 0 40px 72px -28px oklch(0 0 0 / 0.85);
 }
 [data-theme="light"] .frame {
-  box-shadow: 0 0 0 1px var(--line), 0 32px 80px -32px oklch(0.2 0.03 255 / 0.4), 0 0 96px -16px color-mix(in oklab, var(--mood) 24%, transparent);
+  box-shadow: 0 0 0 1px oklch(0.2 0.01 270 / 0.24), 0 2px 6px oklch(0.2 0.01 270 / 0.2), 0 40px 72px -28px oklch(0.2 0.03 255 / 0.55);
 }
 /* A picture of the app's sidebar. It is quiet, so nobody tries to press it. */
 .rail {
@@ -58,11 +42,10 @@
   min-height: 32px;
   padding: var(--s-1) var(--s-2);
   border-radius: var(--r-2);
-  opacity: 0.72;
 }
 .rail li[data-on] {
   background: var(--fill-2);
-  opacity: 1;
+  color: var(--ink);
 }
 .rail ul:last-child {
   margin-top: auto;

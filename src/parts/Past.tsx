@@ -1,15 +1,19 @@
 import { AnimatePresence, type MotionValue, motion, useMotionValueEvent, useReducedMotionConfig, useScroll, useSpring, useTransform } from "motion/react";
 import { ArrowDown } from "lucide-react";
-import { useRef, useState } from "react";
+import { type Ref, useRef, useState } from "react";
 import { spring } from "../lib/motion";
 import { useVisit } from "../lib/visit";
 import { file } from "../links";
 import type { Day, Text } from "../text/type";
+import { Plate } from "./Plate";
 import { Sign, type SignName, Who } from "./ui";
 import "./Past.css";
 
 /** The day the visitor may have checked in the app above, and the one that was taken back. */
 const [CHECKED, UNDONE] = [26, 19];
+
+/** A band for each day, oldest first. */
+const LAYERS = [36, 50, 104, 130, 158];
 
 /** Days stand behind each other. Scrolling down walks back: today passes you, the day before comes closer.
  *  On a phone, and for people who want less motion, it is a plain list. */
@@ -25,7 +29,10 @@ export function Past({ t }: { t: Text["past"] }) {
   const at = useSpring(raw, { stiffness: 260, damping: 40, mass: 0.6 });
   const [day, setDay] = useState(0);
   const [way, setWay] = useState(1);
+  const metal = useRef<{ set: (layers: number[], still?: boolean) => void }>(null);
   useMotionValueEvent(at, "change", (v) => {
+    // Walking back, the newer layers come off the metal again.
+    metal.current?.set(LAYERS.map((nm, i) => nm * Math.min(1, Math.max(0, last - v - i + 1))), true);
     const next = Math.min(last, Math.max(0, Math.round(v)));
     if (next === day) return;
     setWay(next > day ? 1 : -1);
@@ -51,7 +58,7 @@ export function Past({ t }: { t: Text["past"] }) {
       <div className="past-view">
         <header className="wrap">
           <h2 className="display">{t.title[0]} <span>{t.title[1]}</span></h2>
-          <a className="btn pill past-skip" href="#folder">{t.skip}<ArrowDown size={16} strokeWidth={1.75} aria-hidden /></a>
+          <a className="btn past-skip" href="#folder">{t.skip}<ArrowDown size={16} strokeWidth={1.75} aria-hidden /></a>
         </header>
         <p className="lead wrap past-lead">{t.lead}</p>
         <ol className="days wrap">
@@ -80,7 +87,7 @@ export function Past({ t }: { t: Text["past"] }) {
           </div>
           <div className="stack">{t.days.map((x, i) => <Slab key={x.n} d={x} i={i} at={at} of={t.days.length} />)}</div>
         </div>
-        <Way t={t} at={at} day={day} sign={sign} walk={walk} />
+        <Way t={t} metal={metal} day={day} sign={sign} walk={walk} />
       </div>
     </section>
   );
@@ -114,20 +121,16 @@ function Slab({ d, i, at, of }: { d: Day; i: number; at: MotionValue<number>; of
   );
 }
 
-/** The app's line once more, from the first day to today. Each day can be pressed. */
-function Way({ t, at, day, sign, walk }: { t: Text["past"]; at: MotionValue<number>; day: number; sign: (d: Day) => SignName; walk: (i: number) => void }) {
-  const last = t.days.length - 1;
-  const transform = useTransform(at, (v) => `translateX(${(-Math.min(last, Math.max(0, v)) / last) * 100}%)`);
+/** The days as the metal remembers them, from the first to the last. Each one can be pressed. */
+function Way({ t, metal, day, sign, walk }: { t: Text["past"]; metal: Ref<{ set: (layers: number[], still?: boolean) => void }>; day: number; sign: (d: Day) => SignName; walk: (i: number) => void }) {
   return (
-    <div className="wrap way-wrap">
-      <div className="way" role="group" aria-label={t.axis}>
-        <motion.i className="here" style={{ transform }} />
-        {t.days.map((d, i) => (
-          <button key={d.n} type="button" style={{ left: `${(1 - i / last) * 100}%` }} aria-current={i === day ? "date" : undefined} aria-label={`${d.n} ${d.month}: ${d.title}`} onClick={() => walk(i)}>
-            <i className="dot" data-is={sign(d)} /><span>{d.n}</span>
-          </button>
-        ))}
-      </div>
+    <div className="way" role="group" aria-label={t.axis}>
+      <Plate layers={LAYERS} handle={metal} />
+      {t.days.map((d, i) => [d, i] as const).reverse().map(([d, i]) => (
+        <button key={d.n} type="button" aria-current={i === day ? "date" : undefined} aria-label={`${d.n} ${d.month}: ${d.title}`} onClick={() => walk(i)}>
+          <span>{d.n}</span><Sign is={sign(d)} />
+        </button>
+      ))}
     </div>
   );
 }

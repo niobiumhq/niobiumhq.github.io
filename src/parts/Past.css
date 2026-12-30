@@ -1,14 +1,14 @@
 /* The past is dark in both themes, like in the app. */
+:root {
+  --past: oklch(0.19 0.008 270);
+}
 .past {
-  --bg: oklch(0.19 0.008 270);
+  --bg: var(--past);
   --under: var(--bg);
   position: relative;
   margin-top: var(--gap);
   background: var(--bg);
   color: var(--ink);
-}
-.past .display > span {
-  color: var(--ink-3);
 }
 .past h3 {
   font: 600 var(--t-5) var(--sans);
@@ -34,11 +34,11 @@
 .past-view {
   padding-block: var(--s-9);
 }
-.past-main, .way-wrap {
+.past-main, .way {
   display: none;
 }
 .past-lead {
-  max-width: calc(1200px + 2 * var(--edge));
+  max-width: calc(var(--wide) + 2 * var(--edge));
   margin-top: var(--s-4);
 }
 .days {
@@ -80,11 +80,18 @@
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto;
     height: 100vh;
-    padding-block: calc(var(--bar) + var(--s-6)) var(--s-5);
+    padding-block: calc(var(--bar) + var(--s-6)) 0;
     overflow: clip;
+  }
+  /* The day is the headline here, so the real one steps back. */
+  .past .display {
+    font-size: clamp(28px, 2.9vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.022em;
   }
   .past-lead {
     margin-top: var(--s-2);
+    font: 400 var(--t-4) var(--sans);
   }
   .days {
     position: absolute;
@@ -104,8 +111,8 @@
     gap: var(--s-8);
     min-height: 0;
   }
-  .way-wrap {
-    display: block;
+  .way {
+    display: grid;
   }
 }
 .when {
@@ -114,7 +121,8 @@
 .when > b {
   position: relative;
   display: block;
-  font: 600 clamp(72px, 9vw, 128px)/1 var(--sans);
+  font: 620 clamp(120px, min(17vw, 24vh), 280px)/0.76 var(--show);
+  margin: var(--s-4) 0 var(--s-4) -0.05em;
   letter-spacing: -0.05em;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -135,14 +143,14 @@
 .stack {
   position: relative;
   justify-self: end;
-  width: min(100%, (100vh - 420px) * 1.46);
+  width: min(100%, (100vh - 440px) * 1.46);
   aspect-ratio: 1140 / 780;
   margin-top: 6vh;
 }
 .slab {
   position: absolute;
   inset: 0;
-  border-radius: var(--r-3);
+  border-radius: var(--r-2);
   overflow: clip;
   box-shadow: var(--photo);
   will-change: transform;
@@ -157,50 +165,40 @@
 }
 .way {
   position: relative;
-  height: 72px;
-  margin-inline: var(--s-5);
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: var(--s-5);
 }
-.way::before {
-  content: "";
-  position: absolute;
-  inset: 21px calc(-1 * var(--s-5)) auto;
-  height: 2px;
-  background: var(--line-2);
+.way .plate {
+  grid-column: 1 / -1;
+  height: clamp(72px, 12vh, 128px);
 }
 .way button {
-  position: absolute;
-  top: 0;
-  display: grid;
-  grid-template-rows: 44px auto;
-  place-items: center;
-  width: 48px;
-  margin-left: -24px;
-  border-radius: var(--r-2);
-  font: 500 var(--t-2) var(--sans);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-3);
+  min-height: 52px;
+  font: 280 24px/1 var(--show);
   font-variant-numeric: tabular-nums;
   color: var(--ink-3);
+  transition: color 0.12s;
+}
+/* The band is part of the button. */
+.way button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20%;
+}
+.way button:focus-visible {
+  outline-offset: -4px;
 }
 .way button[aria-current], .way button:hover {
   color: var(--ink);
 }
-.way .dot[data-is="undone"], .way .dot[data-is="failed"] {
-  translate: 0 14px;
-}
-.here {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.here::after {
-  content: "";
-  position: absolute;
-  top: 8px;
-  right: -14px;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--r-full);
-  background: var(--fill-2);
-  box-shadow: inset 0 0 0 1px var(--line-2);
+.way button[aria-current] {
+  font-weight: 620;
 }
 @media (max-width: 640px) {
   .past header {

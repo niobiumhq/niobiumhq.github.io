@@ -18,7 +18,7 @@ export function Button({ tone = "", big, icon: Icon, children, className = "", .
   );
 }
 
-/** A section's headline: a bright start and a quieter rest. */
+/** A section's headline on the left and, when there is one, its first sentence on the right. */
 export const Head = ({ t, lead, children }: { t: Two; lead?: string; children?: ReactNode }) => (
   <header className="head">
     <h2 className="display">{t[0]} <span>{t[1]}</span></h2>

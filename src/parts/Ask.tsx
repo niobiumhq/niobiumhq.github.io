@@ -1,28 +1,31 @@
 import { AnimatePresence, motion, useReducedMotionConfig } from "motion/react";
 import { FileCode2, FileImage, Lightbulb, Maximize2, Redo2, Undo2, X } from "lucide-react";
-import { type ReactNode, useRef, useState } from "react";
+import { type ReactNode, useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { spring } from "../lib/motion";
 import { useVisit } from "../lib/visit";
 import { file } from "../links";
 import { markOf } from "../marks";
 import type { Lang, Text } from "../text/type";
+import { Plate } from "./Plate";
 import { Badge, Button, Head, Logo, Sign } from "./ui";
 import "./Ask.css";
 
 type Name = keyof Text["ask"]["items"];
 type Scene = (p: { t: Text }) => ReactNode;
 
-/** The questions people have. Each answer is a small working scene, and opens the real screen. */
+/** The questions people have, one open at a time. Its answer plays next to it, and opens the real screen. */
 export function Ask({ t: all, lang }: { t: Text; lang: Lang }) {
   const t = all.ask;
   const calm = useReducedMotionConfig();
+  const [asked, setAsked] = useState<Name>("away");
   const [shown, setShown] = useState<Name>("away");
+  const id = useId();
   const big = useRef<HTMLDialogElement>(null);
   const from = useRef<HTMLElement | null>(null);
   const picture = (k: Name, tone: string) => file(`shots/${k}-${lang}-${tone}.webp`);
 
-  /** The picture grows out of its tile and goes back into it. Browsers that can't do that just show it. */
+  /** The picture grows out of its scene and goes back into it. Browsers that can't do that just show it. */
   const morph = (a: HTMLElement | null, b: HTMLElement | null, change: () => void) => {
     if (!a || !b || calm || !document.startViewTransition) return change();
     a.style.viewTransitionName = "peek";
@@ -37,29 +40,39 @@ export function Ask({ t: all, lang }: { t: Text; lang: Lang }) {
       delete document.documentElement.dataset.peek;
     });
   };
-  const open = async (k: Name, tile: HTMLElement) => {
-    from.current = tile;
+  const open = async (k: Name, scene: HTMLElement) => {
+    from.current = scene;
     const image = new Image();
     image.src = picture(k, document.documentElement.dataset.theme!);
     // A slow connection doesn't hold the window back for long.
     await Promise.race([image.decode().catch(() => {}), new Promise((ok) => setTimeout(ok, 400))]);
-    morph(tile, big.current, () => {
+    morph(scene, big.current, () => {
       flushSync(() => setShown(k));
       big.current!.showModal();
     });
   };
   const close = () => morph(big.current, from.current, () => big.current!.close());
 
-  const tile = (k: Name, scene: Scene) => <Tile k={k} t={all} scene={scene} open={open} />;
   return (
     <section className="part ask wrap">
       <Head t={t.title} lead={t.lead} />
-      <div className="bento">
-        {tile("away", Away)}
-        {tile("undo", Undo)}
-        {tile("why", Why)}
-        {tile("lines", Lines)}
-        {tile("tried", Tried)}
+      <div className="asked">
+        <Plate className="stage-metal" layers={[SCENES.find(([k]) => k === asked)![2]]} />
+        {SCENES.map(([k, Scene]) => {
+          const on = asked === k;
+          return (
+            <article key={k} className="question" data-tile={k} data-on={on || undefined}>
+              <h3><button type="button" aria-expanded={on} aria-controls={`${id}-${k}`} onClick={() => setAsked(k)}>{t.items[k].title}</button></h3>
+              <div className="fold" id={`${id}-${k}`}>
+                <div>
+                  <p className="soft">{t.items[k].text}</p>
+                  <button type="button" className="text-link" aria-label={`${t.open}: ${t.items[k].title}`} onClick={(e) => open(k, e.currentTarget.closest("article")!.querySelector<HTMLElement>(".scene")!)}><Maximize2 size={16} strokeWidth={1.75} aria-hidden />{t.open}</button>
+                </div>
+              </div>
+              <div className="scene"><div><Scene t={all} /></div></div>
+            </article>
+          );
+        })}
       </div>
       <dialog ref={big} className="peek" aria-label={t.items[shown].title} onCancel={(e) => (e.preventDefault(), close())} onClick={(e) => e.target === e.currentTarget && close()}>
         <div>
@@ -72,21 +85,6 @@ export function Ask({ t: all, lang }: { t: Text; lang: Lang }) {
         </div>
       </dialog>
     </section>
-  );
-}
-
-/** The scene plays once: when a mouse comes over the tile, or when the picture is tapped. */
-function Tile({ k, t, scene: Scene, open }: { k: Name; t: Text; scene: Scene; open: (k: Name, tile: HTMLElement) => void }) {
-  const ref = useRef<HTMLElement>(null);
-  const [on, setOn] = useState(false);
-  const i = t.ask.items[k];
-  return (
-    <article className="card tile" data-tile={k} data-on={on || undefined} ref={ref} onPointerEnter={(e) => e.pointerType === "mouse" && setOn(true)}>
-      <div className="scene" onClick={() => setOn(true)}><Scene t={t} /></div>
-      <h3>{i.title}</h3>
-      <p className="soft">{i.text}</p>
-      <button type="button" className="text-link" aria-label={`${t.ask.open}: ${i.title}`} onClick={() => open(k, ref.current!)}><Maximize2 size={16} strokeWidth={1.75} aria-hidden />{t.ask.open}</button>
-    </article>
   );
 }
 
@@ -159,3 +157,6 @@ const Tried: Scene = ({ t }) => (
     <span><Sign is="failed" /><span><b>{t.ask.already}</b><small>{t.ask.failed[0]}</small></span></span>
   </div>
 );
+
+/** Each question with its scene and the thickness of the film it stands on, so another question is another colour. */
+const SCENES: [Name, Scene, number][] = [["away", Away, 52], ["undo", Undo, 158], ["why", Why, 44], ["lines", Lines, 138], ["tried", Tried, 62]];

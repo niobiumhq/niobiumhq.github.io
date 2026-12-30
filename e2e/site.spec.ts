@@ -19,7 +19,7 @@ test.describe("language", () => {
         await expect(page).toHaveURL(new RegExp(`${at(lang)}$`));
         await expect(page.locator("html")).toHaveAttribute("lang", lang);
         await expect(page.getByRole("heading", { level: 1 })).toContainText(
-          TEXT[lang].hero.title[1].replace(/\u00a0/g, " ").replace(/\{\w+\} /, ""),
+          TEXT[lang].hero.title[1].replace(/\u00a0/g, " "),
         );
       });
     });
@@ -71,7 +71,7 @@ test("the desk takes answers, supports keyboard tabs, and starts over", async ({
   const notes = page.getByRole("complementary", { name: en.end.notes.name });
   await expect(notes.getByRole("listitem")).toHaveCount(3);
   await expect(notes).toContainText(`${en.end.notes.sent}: ${d.reasons[1]}`);
-  await expect(page.locator(".way .dot").first()).toHaveAttribute("data-is", "failed");
+  await expect(page.locator(".way .sign").last()).toHaveAttribute("data-is", "failed");
   await desk.getByRole("button", { name: d.again }).click();
   await expect(desk.getByRole("heading", { name: d.checks[0].title })).toBeVisible();
   await expect(notes).toContainText(en.end.notes.empty);
@@ -121,9 +121,12 @@ test("scrolling walks back through the days, and every scene opens the real scre
   await expect(page.locator(".when > b")).toHaveText("16");
   await page.getByRole("group", { name: en.past.axis }).getByRole("button", { name: /^19 / }).click();
   await expect(page.locator(".when > b")).toHaveText("19");
+  await page.getByRole("button", { name: en.ask.items.undo.title, exact: true }).click();
   await page.getByRole("button", { name: en.ask.take, exact: true }).click();
   await expect(page.getByText(en.ask.taken)).toBeVisible();
   for (const { title } of Object.values(en.ask.items)) {
+    await page.getByRole("button", { name: title, exact: true }).click();
+    await expect(page.getByRole("button", { name: title, exact: true })).toHaveAttribute("aria-expanded", "true");
     await page.getByRole("button", { name: `${en.ask.open}: ${title}` }).click();
     const big = page.getByRole("dialog", { name: title });
     await expect.poll(() => big.locator("img").evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
@@ -203,7 +206,7 @@ for (const colorScheme of ["dark", "light"] as const)
       const { violations } = await new AxeBuilder({ page }).analyze();
       expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`), what).toEqual([]);
     };
-    for (const css of [".segment button:nth-child(2)", ".option .btn", ".more", ".eject", ".added label", ".rows .btn", "summary"]) await press(css);
+    for (const css of [".segment button:nth-child(2)", ".option .btn", ".more", ".eject", ".added label", "[data-tile=undo] h3 button", ".rows .btn", "summary"]) await press(css);
     await page.locator("input[type=file]").setInputFiles({ name: "x.exe", mimeType: "application/octet-stream", buffer: Buffer.from("not it") });
     await read("a decision, the warning, no memory, a wrong file");
     await press(".segment button", 0);
@@ -213,10 +216,10 @@ for (const colorScheme of ["dark", "light"] as const)
     await press(".opener");
     await read("the menu");
     await page.keyboard.press("Escape");
-    await press(".tile .text-link");
+    await press("[data-tile=undo] .text-link");
     await read("the big picture");
     await page.keyboard.press("Escape");
-    await expect(page.locator(".tile .text-link").first()).toBeFocused();
+    await expect(page.locator("[data-tile=undo] .text-link")).toBeFocused();
   });
 
 test("the menu works on a phone and with the keyboard", async ({ page }) => {
@@ -237,7 +240,8 @@ test("asks no other server for anything, and says no errors", async ({ page }) =
   const bad: string[] = [];
   page.on("request", (r) => !r.url().startsWith("http://127.0.0.1:4330/") && !r.url().startsWith("data:") && bad.push(r.url()));
   page.on("response", (r) => r.status() >= 400 && bad.push(`${r.status()} ${r.url()}`));
-  page.on("console", (m) => ["error", "warning"].includes(m.type()) && bad.push(m.text()));
+  // The test browser draws WebGL without a graphics card and grumbles about its own speed. That isn't the page.
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && !m.text().includes("GPU stall due to ReadPixels") && bad.push(m.text()));
   page.on("pageerror", (e) => bad.push(e.message));
   for (const lang of LANGS) {
     await page.goto(at(lang));
@@ -297,3 +301,28 @@ for (const lang of LANGS)
       }
     }
   });
+
+test("every answer puts a layer on the metal", async ({ page }) => {
+  await page.goto("/");
+  const plate = page.locator(".hero .plate");
+  await expect(plate).toHaveAttribute("data-drawn", "true");
+  // One pixel from the middle of each of the last three bands, away from the window.
+  const colours = () =>
+    plate.locator("canvas").evaluate(async (c: HTMLCanvasElement) => {
+      const small = document.createElement("canvas");
+      [small.width, small.height] = [12, 1];
+      const two = small.getContext("2d")!;
+      await new Promise(requestAnimationFrame);
+      dispatchEvent(new Event("scroll"));
+      await new Promise(requestAnimationFrame);
+      two.drawImage(c, 0, 0, c.width, 20, 0, 0, 12, 1);
+      const d = two.getImageData(0, 0, 12, 1).data;
+      return [9, 10, 11].map((i) => Math.max(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) - Math.min(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]) > 60);
+    });
+  await expect.poll(colours).toEqual([false, false, false]);
+  const { works } = en.desk;
+  await page.getByRole("button", { name: works, exact: true }).click();
+  await expect(page.getByRole("complementary", { name: en.end.notes.name }).getByRole("listitem")).toHaveCount(1);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(colours).toEqual([true, false, false]);
+});

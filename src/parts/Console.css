@@ -8,44 +8,54 @@
 }
 .console {
   display: grid;
-  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: var(--s-6);
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--s-8);
   align-items: end;
-  padding: var(--s-6);
 }
+/* One plate with six keys, not six cards. */
 .keys {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--s-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  border-radius: var(--r-2);
+  overflow: clip;
+  background: var(--line-2);
+  box-shadow: 0 0 0 1px var(--line-2);
 }
 .key {
+  position: relative;
   display: grid;
   align-content: space-between;
   gap: var(--s-4);
-  min-height: 112px;
+  min-height: 136px;
   padding: var(--s-4);
-  border-radius: var(--r-3);
-  background: var(--fill);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--bg);
   font: 400 var(--t-3) var(--sans);
-  transition: background 0.12s, box-shadow 0.12s, scale 0.12s var(--out);
+  transition: background 0.12s, color 0.12s;
+}
+.key > .mark {
+  color: color-mix(in oklab, var(--hue) 82%, var(--ink));
+  transition: color 0.12s;
+}
+.key:focus-visible {
+  outline-offset: -4px;
 }
 .key b {
   font-weight: 500;
 }
 .key[aria-pressed="true"] {
-  background: var(--level-3);
-  box-shadow: inset 0 0 0 2px var(--ink);
+  background: var(--hue);
+  color: oklch(0.2 0.01 270);
+}
+.key[aria-pressed="true"] > .mark {
+  color: inherit;
 }
 .key[aria-pressed="true"] b {
   font-weight: 600;
 }
-.key:active {
-  scale: 0.98;
-}
 @media (hover: hover) and (pointer: fine) {
   .key[aria-pressed="false"]:hover {
-    background: var(--fill-2);
+    background: var(--level-1);
   }
 }
 .bay {
@@ -69,7 +79,7 @@
   height: 72px;
   margin-bottom: -12px;
   padding: 0 var(--s-5) var(--s-3) var(--s-4);
-  border-radius: var(--r-3) var(--r-3) 0 0;
+  border-radius: var(--r-1) var(--r-1) 0 0;
   background: var(--ink);
   color: var(--bg);
   font: 400 var(--t-3) var(--sans);
@@ -94,6 +104,14 @@
   fill: var(--bg);
   stroke: none;
 }
+/* The project's own colours, so the memory is known again wherever it lies. */
+.film {
+  align-self: stretch;
+  width: clamp(48px, 9vw, 112px);
+  margin: 0 calc(-1 * var(--s-5)) calc(-1 * var(--s-3)) var(--s-3);
+  border-top-right-radius: var(--r-1);
+  forced-color-adjust: none;
+}
 .pins {
   position: absolute;
   inset: auto var(--s-4) -8px;
@@ -108,7 +126,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 336px;
-  border-radius: var(--r-4);
+  border-radius: var(--r-2);
   background: var(--level-2);
   box-shadow: 0 0 0 1px var(--line-2), 0 -12px 24px -12px oklch(0 0 0 / 0.3);
 }
@@ -174,7 +192,7 @@
 @media (max-width: 960px) {
   .console {
     grid-template-columns: minmax(0, 1fr);
-    padding: var(--s-5);
+    gap: var(--s-5);
   }
   .keys {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -184,23 +202,18 @@
   }
 }
 @media (max-width: 560px) {
-  .console {
-    padding: var(--s-4);
-  }
-  .keys {
-    gap: var(--s-2);
-  }
   .key {
-    justify-items: center;
-    padding: var(--s-3) var(--s-1);
+    padding: var(--s-3);
     font: 400 var(--t-2) var(--sans);
-    text-align: center;
   }
   .slot {
     padding-inline: var(--s-2);
   }
   .cart {
     padding-inline: var(--s-3);
+  }
+  .film {
+    margin-right: calc(-1 * var(--s-3));
   }
   .screen > .who span {
     margin-left: 0;

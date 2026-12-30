@@ -1,6 +1,6 @@
 import { AnimatePresence, animate, motion, useReducedMotionConfig } from "motion/react";
 import { Check, Copy, Files, History, House, ListTodo, Minus, NotebookPen, Plus, RotateCcw, Search, Share2, Brain, Settings } from "lucide-react";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useCopy } from "../lib/copy";
 import { spring, swap } from "../lib/motion";
 import { tabKeys } from "../lib/tabs";
@@ -21,7 +21,7 @@ const SIZES = ["", "l", "", "s", "", "", "l", "", "s", "l"];
 const [QUESTION, FIRST] = [7, 8];
 
 /** The app's first screen, small and real: answers land on the line below it. */
-export function Desk({ t, onMood }: { t: Text["desk"]; onMood: (done: boolean) => void }) {
+export function Desk({ t }: { t: Text["desk"] }) {
   const [pile, setPile] = useState<Pile>("check");
   const [way, setWay] = useState(1);
   const [answers, setAnswers] = useState<Partial<Record<number, Answer>>>({});
@@ -38,8 +38,6 @@ export function Desk({ t, onMood }: { t: Text["desk"]; onMood: (done: boolean) =
 
   const waiting = [0, 1].filter((i) => !answers[i]);
   const now = waiting[0];
-  const done = !waiting.length && choice !== null;
-  useEffect(() => onMood(done), [done, onMood]);
 
   const go = (next: Pile) => {
     setWay(PILES.indexOf(next) < PILES.indexOf(pile) ? -1 : 1);

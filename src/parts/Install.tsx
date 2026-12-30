@@ -15,17 +15,17 @@ export function Install({ t }: { t: Text["install"] }) {
     <section className="part install wrap" id="install">
       <Head t={t.title} lead={t.lead} />
       <ol>
-        <li className="card">
+        <li>
           <h3><span>1</span>{t.get.title}</h3>
           <p className="soft">{t.get.text}</p>
           <a className="fetch" href={LINKS.download} onClick={started}><Logo size={72} /><span><b>{RELEASE.file}</b><small>v{RELEASE.version} · {RELEASE.size}</small></span></a>
         </li>
-        <li className="card">
+        <li>
           <h3><span>2</span>{t.warn.title}</h3>
           <p className="soft">{t.warn.text}</p>
           <Warning t={t.warn} />
         </li>
-        <li className="card">
+        <li>
           <h3><span>3</span>{t.pick.title}</h3>
           <p className="soft">{t.pick.text}</p>
           <Lines t={t.pick} />
@@ -114,7 +114,7 @@ function Checksum({ t }: { t: Text["install"]["check"] }) {
     void compare(e.dataTransfer.files[0]);
   };
   return (
-    <div className="checksum card" data-over={over || undefined} onDragOver={(e) => (e.preventDefault(), setOver(true))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(false)} onDrop={drop}>
+    <div className="checksum" data-over={over || undefined} onDragOver={(e) => (e.preventDefault(), setOver(true))} onDragLeave={(e) => !e.currentTarget.contains(e.relatedTarget as Node) && setOver(false)} onDrop={drop}>
       <div>
         <h3>{t.title}</h3>
         <p className="soft">{t.text}</p>
@@ -134,7 +134,7 @@ export function Toast({ t, on, close }: { t: Text["hero"]; on: boolean; close: (
   return (
     <div className="toast-place" role="status">
       {on && (
-        <p className="toast glass"><Windows size={16} /><span>{t.started}</span><a href="#install" onClick={close}>{t.show}</a><button type="button" aria-label={t.close} onClick={close}><X size={16} strokeWidth={1.75} aria-hidden /></button></p>
+        <p className="toast night"><Windows size={16} /><span>{t.started}</span><a href="#install" onClick={close}>{t.show}</a><button type="button" aria-label={t.close} onClick={close}><X size={16} strokeWidth={1.75} aria-hidden /></button></p>
       )}
     </div>
   );

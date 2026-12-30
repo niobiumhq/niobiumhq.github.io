@@ -3,8 +3,15 @@
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: var(--s-6);
 }
+.faq .head {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.faq details:first-child {
+  border-top: 1px solid var(--line-2);
+}
 .faq details {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--line-2);
   interpolate-size: allow-keywords;
 }
 .faq summary {
@@ -14,7 +21,8 @@
   gap: var(--s-4);
   min-height: 64px;
   padding-block: var(--s-3);
-  font: 500 var(--t-4) var(--sans);
+  font: 500 var(--t-5) var(--sans);
+  letter-spacing: -0.014em;
   list-style: none;
   cursor: pointer;
 }

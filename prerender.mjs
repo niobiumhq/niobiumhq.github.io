@@ -27,6 +27,7 @@ if (cssMatch) {
 }
 
 const latinFont = assets.find((f) => f.startsWith("inter-latin-opsz-normal-") && f.endsWith(".woff2"));
+const showFont = assets.find((f) => f.startsWith("archivo-latin-") && !f.startsWith("archivo-latin-ext-") && f.endsWith(".woff2"));
 const latinExtFont = assets.find((f) => f.startsWith("inter-latin-ext-opsz-normal-") && f.endsWith(".woff2"));
 
 const pathOf = (lang) => (lang === "en" ? "" : `${lang}/`);
@@ -92,6 +93,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
   };
 
   const preloads = [
+    showFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${showFont}" />`,
     latinFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${latinFont}" />`,
     lang === "pl" && latinExtFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${latinExtFont}" />`,
     `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}garden/night-660.webp 660w, ${base}garden/night.webp 1140w" imagesizes="(max-width: 720px) 88vw, 480px" />`,
