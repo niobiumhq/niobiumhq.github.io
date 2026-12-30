@@ -1,0 +1,33 @@
+.get {
+  display: grid;
+  gap: var(--s-3);
+}
+.get > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}
+.load {
+  background: var(--ink);
+  box-shadow: none;
+  color: var(--bg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .load:hover {
+    background: var(--ink-2);
+  }
+}
+/* A script at the top of the page writes down what it runs on. Without scripts everyone gets the download. */
+html:not([data-on="phone"]) .on-phone, html:not([data-on="other"]) .on-other, [data-on="phone"] .off-phone {
+  display: none;
+}
+[data-on="phone"] .load {
+  background: var(--fill-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--ink);
+}
+@media (max-width: 480px) {
+  .get, .get > div, .get .btn {
+    width: 100%;
+  }
+}

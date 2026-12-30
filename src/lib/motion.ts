@@ -1,28 +1,22 @@
 import type { Transition } from "motion/react";
 
-/** One family of springs. Small things answer at once, large things settle softly. */
+/** One family of springs. Small things answer at once, large things settle softly. Colours take 120 ms in CSS. */
 export const spring = {
   /** Under the finger. */
   press: { type: "spring", visualDuration: 0.1, bounce: 0 },
   /** Small parts: a thumb, a fold. */
-  quick: { type: "spring", visualDuration: 0.2, bounce: 0 },
+  quick: { type: "spring", visualDuration: 0.22, bounce: 0 },
   /** Things that change place. */
-  move: { type: "spring", visualDuration: 0.28, bounce: 0.1 },
-  /** A page growing out of what was clicked, and going back into it. */
-  open: { type: "spring", visualDuration: 0.28, bounce: 0.04 },
-  close: { type: "spring", visualDuration: 0.22, bounce: 0 },
+  move: { type: "spring", visualDuration: 0.34, bounce: 0 },
   /** Ticks and counts. */
-  pop: { type: "spring", visualDuration: 0.22, bounce: 0.14 },
+  pop: { type: "spring", visualDuration: 0.26, bounce: 0.12 },
   /** Days gliding past each other. */
-  glide: { type: "spring", visualDuration: 0.42, bounce: 0.08 },
+  glide: { type: "spring", visualDuration: 0.5, bounce: 0 },
 } satisfies Record<string, Transition>;
 
-/** The radii of tokens.css, for elements that Motion stretches and must correct itself. */
-export const radius = { 1: 4, 2: 8, 3: 12, 4: 16, 5: 20 } as const;
-
-/** Content that settles gently with its container. */
-export const arrive = (_i = 0) => ({
-  initial: { opacity: 0 },
-  animate: { opacity: 1 },
-  transition: { duration: 0.12 },
-});
+/** Content that takes the place of other content: it comes from the side the visitor went to. */
+export const swap = {
+  in: (way: number) => ({ x: way * 16, opacity: 0 }),
+  here: { x: 0, opacity: 1 },
+  out: (way: number) => ({ x: way * -16, opacity: 0 }),
+};

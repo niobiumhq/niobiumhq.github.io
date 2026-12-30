@@ -1,0 +1,295 @@
+.bento {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+.tile {
+  grid-column: span 2;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  justify-items: start;
+  padding: var(--s-5);
+  overflow: clip;
+}
+.tile[data-tile="away"], .tile[data-tile="undo"] {
+  grid-column: span 3;
+}
+.tile h3 {
+  font: 600 var(--t-5) var(--sans);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.tile > .soft {
+  max-width: 52ch;
+  margin-block: var(--s-1) var(--s-2);
+  font: 400 var(--t-3) var(--sans);
+}
+.tile .text-link {
+  margin-bottom: calc(-1 * var(--s-2));
+}
+.scene {
+  --sign-in: var(--level-1);
+  width: 100%;
+  min-height: 144px;
+  margin-bottom: var(--s-5);
+  font: 400 var(--t-3) var(--sans);
+}
+.tile[data-tile="away"] .scene, .tile[data-tile="undo"] .scene {
+  min-height: 308px;
+}
+.scene small {
+  display: block;
+}
+
+/* While you were away: the message opens into what it is about. */
+.away {
+  position: relative;
+  height: 100%;
+}
+.toast-win {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  max-width: 340px;
+  margin: 0 0 0 auto;
+  padding: var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--level-2);
+  box-shadow: var(--float);
+}
+.toast-win p {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-1);
+  font: 400 var(--t-1) var(--sans);
+  color: var(--ink-3);
+}
+.toast-win span {
+  color: var(--ink-2);
+}
+.away ul {
+  display: grid;
+  gap: var(--s-2);
+  margin-top: var(--s-4);
+}
+.away li, .rows li {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 48px;
+  padding: 6px var(--s-3);
+  border-radius: var(--r-3);
+  background: var(--fill);
+}
+.away li {
+}
+.away li > span, .rows li > span {
+  flex: 1;
+  min-width: 0;
+}
+.away li b, .rows li b {
+  font-weight: 500;
+}
+
+/* One change taken back. */
+.rows {
+  display: grid;
+  gap: var(--s-2);
+}
+.rows li {
+  min-height: 60px;
+}
+.rows li[data-out] {
+  background: none;
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+.rows li[data-out] b {
+  text-decoration: line-through;
+  color: var(--ink-3);
+}
+.told {
+  min-height: 24px;
+  margin-top: var(--s-3);
+  color: var(--ink-2);
+}
+
+/* A file and its reasons. */
+.roots p, .line span, .tried p {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3);
+  border-radius: var(--r-2);
+  background: var(--level-3);
+  font: 500 var(--t-2) var(--sans);
+}
+.roots li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 40px;
+  margin: var(--s-3) 0 0 40px;
+}
+.roots li b {
+  font-weight: 500;
+}
+.roots li::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  bottom: 50%;
+  width: 16px;
+  height: calc(50% + var(--s-3));
+  border: solid var(--line-2);
+  border-width: 0 0 2px 2px;
+  border-bottom-left-radius: var(--r-2);
+}
+.roots li + li::before {
+  height: calc(100% + var(--s-3));
+}
+
+/* A red line and a file that crosses it. */
+.line {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--s-3);
+}
+.line p {
+  width: 100%;
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--red-line);
+  font-weight: 500;
+}
+.line span {
+}
+.line small {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--ink-2);
+}
+.line small .sign {
+  color: var(--red);
+}
+
+/* An idea that has been here before. */
+.tried {
+  display: grid;
+  justify-items: start;
+  gap: var(--s-4);
+}
+.tried p {
+  border-radius: var(--r-4) var(--r-4) var(--r-4) var(--r-1);
+  padding: var(--s-3) var(--s-4);
+  font: 500 var(--t-3) var(--sans);
+}
+.tried > span {
+  display: flex;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--r-3);
+  background: var(--fill);
+}
+.tried .sign {
+  margin-top: var(--s-1);
+}
+
+/* Every scene stands finished. Under a mouse or a finger it plays once, from its beginning. */
+@media (prefers-reduced-motion: no-preference) {
+  .tile[data-on] :is(.toast-win, .away li, .roots li, .line span, .line small, .tried > span) {
+    animation: play 0.34s var(--out) backwards;
+  }
+  .tile[data-on] .toast-win { --from: 0 56px }
+  .tile[data-on] .away li { --from: 0 -24px; --clear: 0; animation-delay: 0.16s }
+  .tile[data-on] .away li:nth-child(2) { animation-delay: 0.2s }
+  .tile[data-on] .away li:nth-child(3) { animation-delay: 0.24s }
+  .tile[data-on] .roots li { --from: 0 -8px; --clear: 0 }
+  .tile[data-on] .roots li + li { animation-delay: 0.08s }
+  .tile[data-on] .line span { --from: 0 -56px; animation-duration: 0.5s }
+  .tile[data-on] .line small { --clear: 0; animation-delay: 0.36s }
+  .tile[data-on] .tried > span { --from: 0 16px; --clear: 0; animation-delay: 0.16s }
+  @keyframes play {
+    from { translate: var(--from, 0 0); opacity: var(--clear, 1) }
+  }
+}
+
+/* ------------------------------------------------------- the real screen */
+.peek {
+  width: min(1200px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--r-4);
+  background: var(--level-1);
+  color: var(--ink);
+  box-shadow: var(--float);
+}
+.peek::backdrop {
+  background: var(--veil);
+}
+.peek > div {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+.peek header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+.peek h3 {
+  font: 600 var(--t-5) var(--sans);
+}
+.peek img {
+  width: 100%;
+  max-height: calc(100dvh - 200px);
+  object-fit: contain;
+  border-radius: var(--r-3);
+}
+/* The rest of the page stays where it is and doesn't fade. */
+:root[data-peek]::view-transition-group(peek) {
+  animation-duration: 0.36s;
+  animation-timing-function: var(--out);
+}
+:root[data-peek="close"]::view-transition-group(peek) {
+  animation-duration: 0.24s;
+}
+::view-transition-old(peek), ::view-transition-new(peek) {
+  height: 100%;
+  overflow: clip;
+  object-fit: cover;
+  object-position: top;
+  border-radius: var(--r-5);
+}
+@media (max-width: 1040px) {
+  .bento {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tile, .tile[data-tile] {
+    grid-column: span 1;
+  }
+  .tile[data-tile="away"] {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 720px) {
+  .bento {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+  .tile, .tile .scene {
+    min-height: 0;
+  }
+  .tile {
+    padding: var(--s-4) var(--s-4) var(--s-5);
+  }
+  .peek > div {
+    padding: var(--s-4);
+  }
+}

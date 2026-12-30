@@ -1,0 +1,57 @@
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: var(--s-6);
+}
+.faq details {
+  border-bottom: 1px solid var(--line);
+  interpolate-size: allow-keywords;
+}
+.faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  min-height: 64px;
+  padding-block: var(--s-3);
+  font: 500 var(--t-4) var(--sans);
+  list-style: none;
+  cursor: pointer;
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary svg {
+  color: var(--ink-3);
+  transition: rotate 0.22s var(--out), color 0.12s;
+}
+.faq summary:hover svg {
+  color: var(--ink);
+}
+.faq [open] summary svg {
+  rotate: 180deg;
+}
+.faq details p {
+  max-width: 64ch;
+  padding: 0 var(--s-6) var(--s-5) 0;
+  font: 400 var(--t-3) var(--sans);
+}
+.faq details::details-content {
+  height: 0;
+  overflow: clip;
+  transition: height 0.22s var(--out), content-visibility 0.22s allow-discrete;
+}
+.faq details[open]::details-content {
+  height: auto;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq details::details-content, .faq summary svg {
+    transition: none;
+  }
+}
+@media (max-width: 860px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}

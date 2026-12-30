@@ -4,6 +4,7 @@ import de from "../src/text/de";
 import en from "../src/text/en";
 import es from "../src/text/es";
 import pl from "../src/text/pl";
+import release from "../src/release.json" with { type: "json" };
 
 const TEXT = { en, pl, de, es };
 const at = (lang: string) => (lang === "en" ? "/" : `/${lang}/`);
@@ -28,7 +29,8 @@ test.describe("language", () => {
     test("a chosen language wins over the browser's", async ({ page }) => {
       await page.goto("/");
       await expect(page).toHaveURL(/\/pl\/$/);
-      await page.getByRole("combobox").selectOption("en");
+      await page.getByRole("button", { name: pl.nav.language }).click();
+      await page.locator("#menu").getByRole("link", { name: "English" }).click();
       await expect(page.locator("html")).toHaveAttribute("lang", "en");
       await page.goto("/");
       await expect(page).toHaveURL(/\/$/);
@@ -50,7 +52,7 @@ test("the desk takes answers, supports keyboard tabs, and starts over", async ({
   await desk.getByRole("button", { name: d.works, exact: true }).click();
   await expect(desk.getByRole("heading", { name: d.checks[1].title })).toBeVisible();
   await expect(desk.getByRole("status")).toHaveText(d.saved);
-  await expect(desk.locator(".track .landed")).toHaveCount(1);
+  await expect(desk.locator(".track [data-new=works]")).toHaveCount(1);
   await expect(desk.getByRole("button", { name: d.fails })).toHaveCount(1);
   await desk.getByRole("button", { name: d.fails }).click();
   await expect(desk.getByRole("button", { name: d.send })).toBeDisabled();
@@ -65,20 +67,29 @@ test("the desk takes answers, supports keyboard tabs, and starts over", async ({
   await expect(desk.getByRole("button", { name: d.task.copied })).toBeVisible();
   expect((await page.evaluate(() => navigator.clipboard.readText())).replace(/\r/g, "")).toBe(d.task.prompt);
   await tab(d.check).click();
+  // What was answered above is written down at the end of the page, and starting over takes it back.
+  const notes = page.getByRole("complementary", { name: en.end.notes.name });
+  await expect(notes.getByRole("listitem")).toHaveCount(3);
+  await expect(notes).toContainText(`${en.end.notes.sent}: ${d.reasons[1]}`);
+  await expect(page.locator(".way .dot").first()).toHaveAttribute("data-is", "failed");
   await desk.getByRole("button", { name: d.again }).click();
   await expect(desk.getByRole("heading", { name: d.checks[0].title })).toBeVisible();
+  await expect(notes).toContainText(en.end.notes.empty);
 });
 
 test("another agent carries on, but not without the memory", async ({ page }) => {
   await page.goto("/");
-  const c = en.handoff.console;
+  const c = en.console;
   const box = page.getByRole("group", { name: c.label });
   const heard = box.getByRole("status");
-  await box.getByRole("button", { name: "Cursor" }).click();
-  await expect(heard).toHaveText(`Cursor: ${c.knows[0]}`);
-  await expect(page.locator(".agent").last()).toHaveText("Cursor");
+  // Nothing is said before somebody asks.
+  await box.scrollIntoViewIfNeeded();
+  await expect(heard).toBeEmpty();
+  await box.getByRole("button", { name: "Grok Build" }).click();
+  await expect(heard).toHaveText(`Grok Build: ${c.knows[0]}`);
+  await expect(page.locator(".agent").last()).toHaveText("Grok Build");
   await box.getByRole("button", { name: c.out }).click();
-  await expect(heard).toHaveText(`Cursor: ${c.lost[0]}`);
+  await expect(heard).toHaveText(`Grok Build: ${c.lost[0]}`);
   await box.getByRole("button", { name: "Antigravity" }).click();
   await expect(heard).toHaveText(`Antigravity: ${c.lost[2]}`);
   await box.getByRole("button", { name: c.in }).click();
@@ -89,7 +100,7 @@ test("another agent carries on, but not without the memory", async ({ page }) =>
   const pos = (await box.locator(".cart").boundingBox())!;
   await page.mouse.move(pos.x + 40, pos.y + 20);
   await page.mouse.down();
-  await page.mouse.move(pos.x + 40, pos.y - 30, { steps: 6 });
+  await page.mouse.move(pos.x + 40, pos.y - 20, { steps: 6 });
   await page.mouse.up();
   await expect(heard).toHaveText(`Antigravity: ${c.lost[2]}`);
 });
@@ -105,9 +116,11 @@ test("scrolling walks back through the days, and every scene opens the real scre
       scrollTo({ top: e.getBoundingClientRect().top + scrollY + (e.offsetHeight - innerHeight) * f, behavior: "instant" });
     }, part);
   await go(0);
-  await expect(page.locator(".when b")).toHaveText("26");
+  await expect(page.locator(".when > b")).toHaveText("26");
   await go(1);
-  await expect(page.locator(".when b")).toHaveText("16");
+  await expect(page.locator(".when > b")).toHaveText("16");
+  await page.getByRole("group", { name: en.past.axis }).getByRole("button", { name: /^19 / }).click();
+  await expect(page.locator(".when > b")).toHaveText("19");
   await page.getByRole("button", { name: en.ask.take, exact: true }).click();
   await expect(page.getByText(en.ask.taken)).toBeVisible();
   for (const { title } of Object.values(en.ask.items)) {
@@ -117,8 +130,81 @@ test("scrolling walks back through the days, and every scene opens the real scre
     await big.getByRole("button", { name: en.ask.close }).click();
     await expect(big).toBeHidden();
   }
+  await page.getByRole("tab", { name: "attempts/" }).click();
+  await expect(page.getByRole("tabpanel", { name: "attempts/" })).toContainText(en.ask.failed[0]);
   await page.getByText(en.faq.items[2].title).click();
   await expect(page.getByText(en.faq.items[2].text)).toBeVisible();
+});
+
+test("the warning can be practised, and only the published installer passes", async ({ page }) => {
+  await page.goto("/");
+  const { warn, check, pick } = en.install;
+  const box = page.getByRole("group", { name: warn.title2 });
+  await expect(box.getByRole("button", { name: warn.run })).toHaveCount(0);
+  await box.getByRole("button", { name: warn.dont }).click();
+  await expect(box.getByRole("button", { name: warn.more })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(box.getByRole("button", { name: warn.run })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(warn.ran)).toBeVisible();
+  await page.getByRole("checkbox", { name: "GEMINI.md" }).uncheck();
+  await expect(page.getByText(pick.left)).toBeVisible();
+  const input = page.locator("input[type=file]");
+  await input.setInputFiles({ name: "x.exe", mimeType: "application/octet-stream", buffer: Buffer.from("not it") });
+  await expect(page.getByText(check.other)).toBeVisible();
+  // The same size, but not the same bytes.
+  await input.setInputFiles({ name: "x.exe", mimeType: "application/octet-stream", buffer: Buffer.alloc(release.bytes) });
+  await expect(page.getByText(check.other)).toBeVisible();
+  // The real one isn't here, so the browser is told what it would have computed.
+  await page.evaluate((hex) => {
+    crypto.subtle.digest = async () => Uint8Array.from(hex.match(/../g)!, (b) => parseInt(b, 16)).buffer;
+  }, release.sha256);
+  await input.setInputFiles({ name: "x.exe", mimeType: "application/octet-stream", buffer: Buffer.alloc(release.bytes) });
+  await expect(page.getByText(check.same)).toBeVisible();
+});
+
+for (const [on, userAgent] of [
+  ["windows", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0.0.0"],
+  ["phone", "Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) Mobile/15E148"],
+  ["other", "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Chrome/143.0.0.0"],
+] as const)
+  test.describe(() => {
+    test.use({ userAgent });
+    test(`the main button fits ${on}`, async ({ page }) => {
+      await page.route("**/releases/download/**", (r) => r.fulfill({ status: 204 }));
+      await page.goto("/");
+      const get = page.locator(".hero .get");
+      const h = en.hero;
+      await expect(get.getByRole("link", { name: h.get })).toBeVisible();
+      await expect(get.getByRole("button", { name: h.send })).toBeVisible({ visible: on === "phone" });
+      await expect(get.getByText(h.other)).toBeVisible({ visible: on === "other" });
+      if (on === "phone") {
+        await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
+        await get.getByRole("button", { name: h.send }).click();
+        await expect(get.getByRole("button", { name: h.sent })).toBeVisible();
+        expect(await page.evaluate(() => navigator.clipboard.readText())).toBe("http://127.0.0.1:4330/");
+      }
+      await get.getByRole("link", { name: h.get }).click();
+      await expect(page.getByText(h.started)).toBeVisible({ visible: on === "windows" });
+      if (on !== "windows") return;
+      await page.getByRole("link", { name: h.show }).click();
+      await expect(page.getByText(h.started)).toBeHidden();
+      await expect(page.getByRole("heading", { name: en.install.title.join(" ") })).toBeInViewport();
+    });
+  });
+
+test("the menu works on a phone and with the keyboard", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await page.getByRole("button", { name: en.nav.menu }).press("Enter");
+  const menu = page.locator("#menu");
+  await expect(menu).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await page.getByRole("button", { name: en.nav.menu }).click();
+  await menu.getByRole("link", { name: en.nav.faq }).click();
+  await expect(menu).toBeHidden();
+  await expect(page.getByRole("heading", { name: en.faq.title.join(" ") })).toBeInViewport();
 });
 
 test("asks no other server for anything, and says no errors", async ({ page }) => {
@@ -138,7 +224,7 @@ test("asks no other server for anything, and says no errors", async ({ page }) =
 test("reads as a finished page without scripts, and ships SEO & AI discovery files", async ({ browser, request }) => {
   const page = await (await browser.newContext({ javaScriptEnabled: false })).newPage();
   await page.goto("http://127.0.0.1:4330/pl/");
-  await expect(page.getByRole("heading", { name: pl.faq.title })).toBeVisible();
+  await expect(page.getByRole("heading", { name: pl.faq.title.join(" ") })).toBeVisible();
   await expect(page.getByRole("link", { name: pl.hero.get }).first()).toHaveAttribute("href", /releases\/download\/v0\.1\.0\/Niobium_0\.1\.0_x64-setup\.exe$/);
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld["@graph"].map((x: { "@type": string }) => x["@type"])).toEqual(["WebSite", "SoftwareApplication", "FAQPage"]);
@@ -153,7 +239,7 @@ test("reads as a finished page without scripts, and ships SEO & AI discovery fil
 
   const llms = await request.get("/llms.txt");
   expect(llms.ok()).toBe(true);
-  expect(await llms.text()).toContain("# Niobium");
+  expect(await llms.text()).toContain("Grok Build");
 
   const notFound = await request.get("/404.html");
   expect(notFound.ok()).toBe(true);
@@ -172,12 +258,12 @@ for (const lang of LANGS)
     for (const width of [320, 390, 768, 1024, 1440, 2560]) {
       await page.setViewportSize({ width, height: 800 });
       for (const pile of [1, 2, 0]) {
-        await page.getByRole("tab").nth(pile).click();
+        await page.locator(".segment [role=tab]").nth(pile).click();
         await expect(page.locator(".stage-in")).toHaveCount(1);
         const out = await page.evaluate(() => {
           const wide = document.documentElement.scrollWidth - innerWidth;
-          const cut = [...document.querySelectorAll<HTMLElement>("h1, h2, h3, p, .btn, summary, dt, dd, .signal b, .cap b, .says")]
-            .filter((e) => e.offsetParent && !e.closest(".sr, .past-view") && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")
+          const cut = [...document.querySelectorAll<HTMLElement>("h1, h2, h3, p, .btn, summary, dt, dd, .key b, .segment span, .tree b, .says")]
+            .filter((e) => e.offsetParent && !e.closest(".sr, .past-main, .page .caption") && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== "inline")
             .map((e) => e.textContent!.slice(0, 40));
           return { wide, cut };
         });

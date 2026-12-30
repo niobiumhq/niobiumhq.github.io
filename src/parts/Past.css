@@ -1,0 +1,203 @@
+/* The past is dark in both themes, like in the app. */
+.past {
+  --bg: oklch(0.19 0.008 270);
+  --under: var(--bg);
+  position: relative;
+  margin-top: var(--gap);
+  background: var(--bg);
+  color: var(--ink);
+}
+.past .display > span {
+  color: var(--ink-3);
+}
+.past h3 {
+  font: 600 var(--t-5) var(--sans);
+  letter-spacing: -0.018em;
+}
+.past header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--s-5);
+}
+.past-skip {
+  flex: none;
+}
+.fate {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  font: 500 var(--t-2) var(--sans);
+}
+
+/* The list: the first dress, without scripts, on phones and for less motion. */
+.past-view {
+  padding-block: var(--s-9);
+}
+.past-main, .way-wrap {
+  display: none;
+}
+.past-lead {
+  max-width: calc(1200px + 2 * var(--edge));
+  margin-top: var(--s-4);
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--s-7) var(--s-5);
+  margin-top: var(--s-7);
+}
+.days li {
+  display: grid;
+  align-content: start;
+  gap: var(--s-2);
+}
+.days img {
+  width: 100%;
+  margin-bottom: var(--s-2);
+  border-radius: var(--r-3);
+  box-shadow: var(--photo);
+}
+.days p {
+  color: var(--ink-2);
+  font: 400 var(--t-3) var(--sans);
+}
+.days .date b {
+  color: var(--ink);
+}
+.days .who, .days .fate {
+  font: 500 var(--t-2) var(--sans);
+}
+
+/* The walk: three screens long, held in place. */
+@media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .past {
+    height: 400vh;
+  }
+  .past-view {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    height: 100vh;
+    padding-block: calc(var(--bar) + var(--s-6)) var(--s-5);
+    overflow: clip;
+  }
+  .past-lead {
+    margin-top: var(--s-2);
+  }
+  .days {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .days img {
+    display: none;
+  }
+  .past-main {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    align-items: center;
+    gap: var(--s-8);
+    min-height: 0;
+  }
+  .way-wrap {
+    display: block;
+  }
+}
+.when {
+  color: var(--ink-2);
+}
+.when > b {
+  position: relative;
+  display: block;
+  font: 600 clamp(72px, 9vw, 128px)/1 var(--sans);
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.when > b span {
+  display: inline-block;
+}
+.what {
+  display: grid;
+  gap: var(--s-2);
+  min-height: 176px;
+  align-content: start;
+  margin-top: var(--s-5);
+}
+.what h3 {
+  color: var(--ink);
+}
+.stack {
+  position: relative;
+  justify-self: end;
+  width: min(100%, (100vh - 420px) * 1.46);
+  aspect-ratio: 1140 / 780;
+  margin-top: 6vh;
+}
+.slab {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--r-3);
+  overflow: clip;
+  box-shadow: var(--photo);
+  will-change: transform;
+}
+.slab img {
+  width: 100%;
+}
+.slab i {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+}
+.way {
+  position: relative;
+  height: 72px;
+  margin-inline: var(--s-5);
+}
+.way::before {
+  content: "";
+  position: absolute;
+  inset: 21px calc(-1 * var(--s-5)) auto;
+  height: 2px;
+  background: var(--line-2);
+}
+.way button {
+  position: absolute;
+  top: 0;
+  display: grid;
+  grid-template-rows: 44px auto;
+  place-items: center;
+  width: 48px;
+  margin-left: -24px;
+  border-radius: var(--r-2);
+  font: 500 var(--t-2) var(--sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-3);
+}
+.way button[aria-current], .way button:hover {
+  color: var(--ink);
+}
+.way .dot[data-is="undone"], .way .dot[data-is="failed"] {
+  translate: 0 14px;
+}
+.here {
+  position: absolute;
+  top: 8px;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  border-radius: var(--r-full);
+  background: var(--fill-2);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+}
+@media (max-width: 640px) {
+  .past header {
+    flex-direction: column;
+  }
+}

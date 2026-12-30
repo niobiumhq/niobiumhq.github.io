@@ -1,152 +1,160 @@
 import { AnimatePresence, animate, motion, useReducedMotionConfig } from "motion/react";
-import { ArrowRight, Check, Copy, Minus, Plus, RotateCcw } from "lucide-react";
-import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { spring } from "../lib/motion";
+import { Check, Copy, Files, History, House, ListTodo, Minus, NotebookPen, Plus, RotateCcw, Search, Share2, Brain, Settings } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { useCopy } from "../lib/copy";
+import { spring, swap } from "../lib/motion";
+import { tabKeys } from "../lib/tabs";
+import { useVisit } from "../lib/visit";
 import { file } from "../links";
 import type { Text } from "../text/type";
-import { markOf } from "../marks";
-import { Button, Caption, Logo, Mark } from "./ui";
+import { Button, Caption, Logo, Sign, Who } from "./ui";
+import "./Desk.css";
 
 type Pile = "check" | "decide" | "next";
+const PILES: Pile[] = ["check", "decide", "next"];
 type Answer = "works" | "fails";
 const PICTURES = ["night.webp", "weekly.webp"];
 
-/** The project so far, as the app draws it. The last three wait for the visitor. */
-const LINE = ["gem", "bar ok", "drop", "bar ok", "drop", "bar ok", "gem", "bar", "bar", "now", "ahead", "ahead", "ahead"];
-const TALL = [0, 0.62, 0.4, 0.36, 0.36, 0.36, 0, 0.36, 0.62];
-const [QUESTION, FIRST] = [6, 7];
+/** The project so far, as the app draws it. The diamond and the last two dots wait for the visitor. */
+const LINE = ["decision", "works", "failed", "works", "undone", "works", "works", "choice", "waits", "waits", "now", "planned", "planned", "planned"] as const;
+const SIZES = ["", "l", "", "s", "", "", "l", "", "s", "l"];
+const [QUESTION, FIRST] = [7, 8];
 
-/** The app's desk, small and real: answers land on the line below it. */
+/** The app's first screen, small and real: answers land on the line below it. */
 export function Desk({ t, onMood }: { t: Text["desk"]; onMood: (done: boolean) => void }) {
   const [pile, setPile] = useState<Pile>("check");
+  const [way, setWay] = useState(1);
   const [answers, setAnswers] = useState<Partial<Record<number, Answer>>>({});
   const [choice, setChoice] = useState<number | null>(null);
   const [failing, setFailing] = useState(false);
   const [ticked, setTicked] = useState(false);
   const [said, setSaid] = useState("");
+  const { write } = useVisit();
   const calm = useReducedMotionConfig();
   const stage = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const busy = useRef(false);
+  const id = useId();
 
   const waiting = [0, 1].filter((i) => !answers[i]);
   const now = waiting[0];
   const done = !waiting.length && choice !== null;
   useEffect(() => onMood(done), [done, onMood]);
 
-  const pause = (ms: number) => new Promise((go) => setTimeout(go, calm ? 0 : ms));
-  const settle = (i: number, a: Answer) => {
+  const go = (next: Pile) => {
+    setWay(PILES.indexOf(next) < PILES.indexOf(pile) ? -1 : 1);
+    setPile(next);
+    setFailing(false);
+  };
+  const fail = (on: boolean) => {
+    setWay(on ? 1 : -1);
+    setFailing(on);
+  };
+  const settle = (i: number, a: Answer, reason = "") => {
+    setWay(1);
     setAnswers((all) => ({ ...all, [i]: a }));
     setFailing(false);
     setSaid(a === "works" ? t.saved : t.sent);
+    write(`check-${i}`, { sign: a === "works" ? "works" : "failed", what: t.checks[i].title, about: reason });
   };
   const works = async () => {
     if (busy.current || now === undefined) return;
     busy.current = true;
     setTicked(true);
-    await pause(420);
-    if (!calm) await spark(stage.current?.querySelector(".tick"), track.current?.children[FIRST + now]);
+    if (!calm) {
+      await new Promise((ok) => setTimeout(ok, 420));
+      await spark(stage.current?.querySelector(".tick"), track.current?.children[FIRST + now]);
+    }
     settle(now, "works");
     setTicked(false);
     busy.current = false;
   };
+  const choose = (i: number) => {
+    setChoice(i);
+    setSaid(t.saved);
+    write("decision", { sign: "decision", what: t.decision.options[i].name, about: t.decision.title });
+  };
   const again = () => {
     setAnswers({});
     setChoice(null);
-    setPile("check");
+    go("check");
     setSaid("");
+    for (const k of ["check-0", "check-1", "decision"]) write(k, null);
   };
 
-  const cell = (kind: string, i: number) => {
-    if (i === QUESTION) return choice === null ? "gem turn" : "gem";
-    if (i < FIRST || i > FIRST + 1) return kind;
-    const a = answers[i - FIRST];
-    return a === "works" ? "bar ok landed" : a === "fails" ? "drop" : "bar turn";
+  const cell = (kind: (typeof LINE)[number], i: number) => {
+    if (i === QUESTION && choice !== null) return "decision";
+    const a = i >= FIRST && answers[i - FIRST];
+    return a ? (a === "works" ? "works" : "failed") : kind;
   };
-  const signals: { id: Pile; n: number; name: string; text: string }[] = [
-    { id: "check", n: waiting.length, name: t.check, text: now === undefined ? t.nothing : t.checks[now].title },
-    { id: "decide", n: choice === null ? 1 : 0, name: t.decide, text: choice === null ? t.decision.title : t.answered },
-    { id: "next", n: 1, name: t.next, text: t.task.title },
-  ];
+  const count = { check: waiting.length, decide: choice === null ? 1 : 0, next: 0 };
   const view = pile === "check" ? (now === undefined ? "caught" : failing ? `wrong-${now}` : `check-${now}`) : pile;
+  const a = t.app;
 
   return (
     <section className="demo" aria-label={t.label}>
-      <div className="window">
-      <div className="desk" data-won={ticked || undefined}>
-        <Caption><Logo size={16} />Bean Garden</Caption>
-        <div className="signals" role="tablist" aria-label={t.label}>
-          {signals.map((s, idx) => (
-            <button
-              key={s.id}
-              type="button"
-              role="tab"
-              id={`tab-${s.id}`}
-              aria-controls="stage"
-              aria-selected={pile === s.id}
-              tabIndex={pile === s.id ? 0 : -1}
-              className="signal"
-              onClick={() => (setPile(s.id), setFailing(false))}
-              onKeyDown={(e) => {
-                const next =
-                  e.key === "ArrowRight" ? (idx + 1) % signals.length
-                  : e.key === "ArrowLeft" ? (idx - 1 + signals.length) % signals.length
-                  : e.key === "Home" ? 0
-                  : e.key === "End" ? signals.length - 1
-                  : -1;
-                if (next < 0) return;
-                e.preventDefault();
-                setPile(signals[next].id);
-                setFailing(false);
-                document.getElementById(`tab-${signals[next].id}`)?.focus();
-              }}
-            >
-              {pile === s.id && <motion.i layoutId="lit" transition={spring.move} />}
-              <span className="n" data-none={!s.n || undefined}>{s.id === "next" ? <ArrowRight size={24} strokeWidth={1.75} aria-hidden /> : s.n}</span>
-              <span className="grow"><b>{s.name}</b><small>{s.text}</small></span>
-            </button>
-          ))}
-        </div>
-        <div className="stage" ref={stage} id="stage" role="tabpanel" aria-labelledby={`tab-${pile}`}>
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.div key={view} className="stage-in" initial={{ opacity: 0, x: view.startsWith("wrong") ? 32 : 0 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }} transition={spring.move}>
-              {view === "caught" ? (
-                <div className="caught">
-                  <h2>{t.caught}</h2>
-                  <p>{t.caughtHint}</p>
-                  <Button icon={RotateCcw} onClick={again}>{t.again}</Button>
-                </div>
-              ) : pile === "check" ? (
-                <>
-                  <Shot src={PICTURES[now]} alt={t.picture} />
-                  <div className="side">
-                    {failing ? <Wrong t={t} back={() => setFailing(false)} send={() => settle(now, "fails")} /> : <Checking t={t} c={t.checks[now]} works={() => void works()} fails={() => setFailing(true)} />}
+      <div className="frame">
+        <aside className="rail" aria-hidden>
+          <p><Logo size={24} /><b>Bean Garden</b></p>
+          <ul>
+            {([[House, a.home], [ListTodo, a.plan], [History, a.history], [Brain, a.memory], [Files, a.files]] as const).map(([Icon, name], i) => <li key={name} data-on={!i || undefined}><Icon size={16} strokeWidth={1.75} />{name}</li>)}
+          </ul>
+          <ul>
+            {([[Search, a.find], [NotebookPen, a.thought], [Share2, a.share], [Settings, a.settings]] as const).map(([Icon, name]) => <li key={name}><Icon size={16} strokeWidth={1.75} />{name}</li>)}
+          </ul>
+        </aside>
+        <div className="desk">
+          <Caption />
+          <div className="top">
+            <div><h2>{a.title}</h2><p className="soft">{a.state}</p></div>
+            <div className="segment" role="tablist" aria-label={t.label}>
+              {PILES.map((p, i) => (
+                <button key={p} type="button" role="tab" id={`${id}-${p}`} aria-controls={`${id}-stage`} aria-selected={pile === p} tabIndex={pile === p ? 0 : -1} onClick={() => go(p)} onKeyDown={(e) => tabKeys(e, i, PILES.length, (n) => go(PILES[n]))}>
+                  {pile === p && <motion.i layoutId={`${id}-lit`} transition={spring.quick} />}
+                  <span>{t[p]}{count[p] > 0 && <b>{count[p]}</b>}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div className="stage" ref={stage} id={`${id}-stage`} role="tabpanel" aria-labelledby={`${id}-${pile}`}>
+            <AnimatePresence mode="popLayout" initial={false} custom={way}>
+              <motion.div key={view} className="stage-in" custom={way} variants={swap} initial="in" animate="here" exit="out" transition={spring.quick}>
+                {view === "caught" ? (
+                  <div className="caught">
+                    <Sign is="works" size={40} />
+                    <h3>{t.caught}</h3>
+                    <p className="soft">{t.caughtHint}</p>
+                    <Button icon={RotateCcw} onClick={again}>{t.again}</Button>
                   </div>
-                </>
-              ) : pile === "decide" ? (
-                <Decision t={t} choice={choice} choose={setChoice} />
-              ) : (
-                <Next t={t} />
-              )}
-            </motion.div>
-          </AnimatePresence>
-          <AnimatePresence>
-            {ticked && (
-              <motion.div className="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={spring.quick}>
-                <Tick />
+                ) : pile === "check" ? (
+                  <>
+                    <Shot src={PICTURES[now]} alt={t.picture} />
+                    <div className="side">
+                      {failing ? <Wrong t={t} back={() => fail(false)} send={(why) => settle(now, "fails", why)} /> : <Checking t={t} at={now} works={() => void works()} fails={() => fail(true)} />}
+                    </div>
+                  </>
+                ) : pile === "decide" ? (
+                  <Decision t={t} choice={choice} choose={choose} />
+                ) : (
+                  <Next t={t} />
+                )}
               </motion.div>
-            )}
-          </AnimatePresence>
+            </AnimatePresence>
+            <AnimatePresence>
+              {ticked && (
+                <motion.div className="done" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={spring.quick}>
+                  <Tick />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+          <div className="axis" aria-hidden>
+            <div className="track" ref={track}>
+              {LINE.map((kind, i) => <i key={i} data-ahead={i > 10 || undefined}><s className="dot" data-is={cell(kind, i)} data-size={SIZES[i]} data-new={(i >= FIRST && answers[i - FIRST]) || undefined} /></i>)}
+            </div>
+            <p className="ends"><span>{t.since}</span><span>{t.now}</span><span>{t.planned}</span></p>
+          </div>
         </div>
-      </div>
-      </div>
-      <div className="thread" aria-hidden>
-        <div className="track" ref={track}>
-          {LINE.map((kind, i) => (
-            <i key={i} className={cell(kind, i)} style={{ "--i": i, "--h": TALL[i] } as CSSProperties}><s /></i>
-          ))}
-        </div>
-        <p className="ends"><span>{t.since}</span><span className="at-now">{t.now}</span><span>{t.planned}</span></p>
       </div>
       <p className="sr" role="status">{said}</p>
     </section>
@@ -156,22 +164,22 @@ export function Desk({ t, onMood }: { t: Text["desk"]; onMood: (done: boolean) =
 function Shot({ src, alt }: { src: string; alt: string }) {
   const url = file(`garden/${src}`);
   const small = file(`garden/${src.replace(/\.webp$/, "-660.webp")}`);
-  const srcSet = `${small} 660w, ${url} 1140w`;
   return (
     <div className="pane">
       <img className="haze" src={small} alt="" aria-hidden width={660} height={452} decoding="async" />
-      <img className="shot" src={url} srcSet={srcSet} sizes="(max-width: 720px) 88vw, 620px" alt={alt} width={1140} height={780} fetchPriority="high" decoding="sync" />
+      <img className="shot" src={url} srcSet={`${small} 660w, ${url} 1140w`} sizes="(max-width: 720px) 88vw, 480px" alt={alt} width={1140} height={780} fetchPriority="high" decoding="sync" />
     </div>
   );
 }
 
-function Checking({ t, c, works, fails }: { t: Text["desk"]; c: Text["desk"]["checks"][number]; works: () => void; fails: () => void }) {
+function Checking({ t, at, works, fails }: { t: Text["desk"]; at: number; works: () => void; fails: () => void }) {
+  const c = t.checks[at];
   return (
     <>
-      <p className="who"><Mark name={markOf(c.who)} />{c.who}</p>
-      <h2>{c.title}</h2>
+      <Who who={c.who} when={`${c.when} · ${t.of.replace("{at}", String(at + 1)).replace("{of}", "2")}`} />
+      <h3>{c.title}</h3>
       <p className="soft">{c.what}</p>
-      <ol className="steps">{c.steps.map((s, i) => <li key={s}><span className="n">{i + 1}</span>{s}</li>)}</ol>
+      <ol className="todo">{c.steps.map((s, i) => <li key={s}><span>{i + 1}</span>{s}</li>)}</ol>
       <div className="acts">
         <Button big onClick={fails}>{t.fails}</Button>
         <Button big tone="ok" icon={Check} onClick={works}>{t.works}</Button>
@@ -180,16 +188,16 @@ function Checking({ t, c, works, fails }: { t: Text["desk"]; c: Text["desk"]["ch
   );
 }
 
-function Wrong({ t, back, send }: { t: Text["desk"]; back: () => void; send: () => void }) {
+function Wrong({ t, back, send }: { t: Text["desk"]; back: () => void; send: (reason: string) => void }) {
   const [reason, setReason] = useState<string | null>(null);
   return (
     <>
-      <h2>{t.wrong}</h2>
+      <h3>{t.wrong}</h3>
       <p className="soft">{t.wrongHint}</p>
       <div className="chips">{t.reasons.map((r) => <button key={r} type="button" aria-pressed={reason === r} onClick={() => setReason(r)}>{r}</button>)}</div>
       <div className="acts">
         <Button big onClick={back}>{t.back}</Button>
-        <Button big tone="accent" disabled={!reason} onClick={send}>{t.send}</Button>
+        <Button big tone="accent" disabled={!reason} onClick={() => send(reason!)}>{t.send}</Button>
       </div>
     </>
   );
@@ -198,18 +206,18 @@ function Wrong({ t, back, send }: { t: Text["desk"]; back: () => void; send: () 
 function Decision({ t, choice, choose }: { t: Text["desk"]; choice: number | null; choose: (i: number) => void }) {
   const d = t.decision;
   return (
-    <div className="side">
-      <p className="who"><Mark name={markOf(d.who)} />{d.who}</p>
-      <h2>{d.title}</h2>
+    <div className="side wide">
+      <Who who={d.who} when={d.when} />
+      <h3>{d.title}</h3>
       <p className="soft">{d.why}</p>
       <div className="versus">
         {d.options.map((o, i) => (
-          <motion.div key={o.name} className="option" data-on={choice === i || undefined} initial={false} animate={{ opacity: choice === null || choice === i ? 1 : 0.4 }} transition={spring.quick}>
-            <h3>{o.name}</h3>
+          <div key={o.name} className="option" data-on={choice === i || undefined}>
+            <h4>{o.name}</h4>
             <p><Plus size={16} strokeWidth={1.75} aria-hidden />{o.good}</p>
             <p><Minus size={16} strokeWidth={1.75} aria-hidden />{o.bad}</p>
             <Button tone={choice === i ? "accent" : ""} icon={choice === i ? Check : undefined} aria-label={`${choice === i ? d.chosen : d.choose}: ${o.name}`} onClick={() => choose(i)}>{choice === i ? d.chosen : d.choose}</Button>
-          </motion.div>
+          </div>
         ))}
       </div>
     </div>
@@ -217,20 +225,14 @@ function Decision({ t, choice, choose }: { t: Text["desk"]; choice: number | nul
 }
 
 function Next({ t }: { t: Text["desk"] }) {
-  const [copied, setCopied] = useState(0);
-  useEffect(() => {
-    if (!copied) return;
-    const back = setTimeout(() => setCopied(0), 2200);
-    return () => clearTimeout(back);
-  }, [copied]);
-  const copy = () => navigator.clipboard.writeText(t.task.prompt).then(() => setCopied((n) => n + 1), () => {});
+  const [copied, copy] = useCopy();
   return (
     <>
       <div className="pane paper"><p>{t.task.prompt}</p></div>
       <div className="side">
-        <h2>{t.task.title}</h2>
+        <h3>{t.task.title}</h3>
         <p className="soft">{t.task.done}</p>
-        <div className="acts"><Button big tone="accent" icon={copied ? Check : Copy} onClick={() => void copy()}>{copied ? t.task.copied : t.task.copy}</Button></div>
+        <div className="acts"><Button big tone="accent" icon={copied ? Check : Copy} onClick={() => copy(t.task.prompt)}>{copied ? t.task.copied : t.task.copy}</Button></div>
       </div>
     </>
   );
@@ -254,7 +256,7 @@ async function spark(from: Element | null | undefined, goal: Element | undefined
   document.body.append(dot);
   // Placed on the page, not on the window, so scrolling meanwhile doesn't pull it off course.
   const x = [a.x + a.width / 2 + scrollX, b.x + b.width / 2 + scrollX];
-  const y = [a.y + a.height / 2 + scrollY, b.y + 40 + scrollY];
+  const y = [a.y + a.height / 2 + scrollY, b.y + b.height / 2 + scrollY];
   void animate(dot, { x }, { duration: 0.4, ease: [0.3, 0, 0.4, 1] });
   await animate(dot, { y, scale: [1, 0.5] }, { duration: 0.4, ease: [0.6, 0, 0.8, 0.6] });
   void animate(dot, { opacity: 0, scale: 3 }, { duration: 0.24 }).then(() => dot.remove());

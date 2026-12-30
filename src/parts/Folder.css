@@ -1,0 +1,112 @@
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  overflow: clip;
+}
+.tree {
+  padding: var(--s-4);
+  font: 400 var(--t-3) var(--sans);
+}
+.tree > p {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-3) var(--s-3);
+  font-weight: 600;
+}
+.tree button {
+  display: grid;
+  grid-template-columns: 16px auto;
+  align-items: center;
+  column-gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-2) var(--s-3) var(--s-2) var(--s-6);
+  border-radius: var(--r-2);
+  color: var(--ink-2);
+  transition: background 0.12s, color 0.12s;
+}
+.tree b {
+  font: 500 14px/20px var(--code);
+}
+.tree small {
+  grid-column: 2;
+}
+.tree button:hover {
+  background: var(--fill);
+}
+.tree button[aria-selected="true"] {
+  background: var(--fill-2);
+  color: var(--ink);
+}
+.page {
+  min-width: 0;
+  min-height: 520px;
+  border-left: 1px solid var(--line);
+  background: var(--level-2);
+}
+.page:focus-visible {
+  outline-offset: -2px;
+}
+.page .caption {
+  border-bottom: 1px solid var(--line);
+  font: 400 var(--t-1) var(--code);
+}
+.page .caption span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  display: block;
+}
+.lines {
+  padding: var(--s-5) var(--s-6);
+  font: 400 14px/24px var(--code);
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  animation: appear 0.12s;
+}
+@keyframes appear {
+  from { opacity: 0 }
+}
+.lines [data-is="meta"] {
+  color: var(--ink-3);
+}
+.lines [data-is="heading"] {
+  font-weight: 600;
+}
+.trust {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-6);
+  margin-top: var(--s-7);
+}
+.trust li {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--s-1);
+}
+.trust h3 {
+  font: 600 var(--t-4) var(--sans);
+}
+.trust .soft {
+  font: 400 var(--t-3) var(--sans);
+}
+@media (max-width: 860px) {
+  .explorer, .trust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .page {
+    border: 0;
+    border-top: 1px solid var(--line);
+    min-height: 460px;
+  }
+  .tree {
+    padding: var(--s-2);
+  }
+  .tree button {
+    padding-left: var(--s-3);
+  }
+  .lines {
+    padding: var(--s-4);
+  }
+}

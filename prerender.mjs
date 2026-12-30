@@ -94,7 +94,7 @@ for (const { lang, title, description, ogImageAlt, faq, html } of pages) {
   const preloads = [
     latinFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${latinFont}" />`,
     lang === "pl" && latinExtFont && `<link rel="preload" as="font" type="font/woff2" crossorigin href="${base}assets/${latinExtFont}" />`,
-    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}garden/night-660.webp 660w, ${base}garden/night.webp 1140w" imagesizes="(max-width: 720px) 88vw, 620px" />`,
+    `<link rel="preload" as="image" type="image/webp" fetchpriority="high" imagesrcset="${base}garden/night-660.webp 660w, ${base}garden/night.webp 1140w" imagesizes="(max-width: 720px) 88vw, 480px" />`,
     langChunk && `<link rel="modulepreload" crossorigin href="${base}assets/${langChunk}" />`,
   ].filter(Boolean);
 
@@ -188,7 +188,7 @@ writeFileSync(
     "",
     "> Free, open-source Windows desktop app that gives AI coding agents shared project memory in plain Markdown files inside your repository.",
     "",
-    "Niobium lets AI agents (Claude Code, Codex, Antigravity, Cursor, GitHub Copilot, Gemini CLI, and any agent that reads `AGENTS.md`) record what changed, what was decided, and what failed in a local `niobium/` folder. Humans review work, answer decision cards, enforce red lines, and undo individual changes without needing to know Git or code.",
+    "Niobium lets AI agents (Claude Code, Codex, Antigravity, Grok Build (formerly Cursor), GitHub Copilot, Gemini CLI, and any agent that reads `AGENTS.md`) record what changed, what was decided, and what failed in a local `niobium/` folder. Humans review work, answer decision cards, enforce red lines, and undo individual changes without needing to know Git or code.",
     "",
     "## Key facts",
     "",

@@ -1,0 +1,112 @@
+.steps ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: var(--s-5);
+}
+.steps li {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto auto auto;
+  justify-items: start;
+  gap: var(--s-2);
+}
+.act {
+  --sign-in: var(--level-1);
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: var(--s-4);
+  width: 100%;
+  min-height: 176px;
+  padding: var(--s-5);
+  font: 400 var(--t-3) var(--sans);
+}
+.act > b {
+  font-size: 17px;
+  letter-spacing: -0.014em;
+}
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+.path {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.steps .dot {
+  margin: var(--s-5) 0 var(--s-3) var(--s-2);
+  align-self: center;
+}
+/* The same line as in the app runs under the three pictures. */
+.steps li::before {
+  content: "";
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
+  width: calc(100% + var(--s-5));
+  height: 2px;
+  margin-top: 12px;
+  background: var(--line-2);
+}
+.steps li .dot {
+  grid-row: 2;
+  grid-column: 1;
+}
+.steps li:last-child::before {
+  background: linear-gradient(90deg, var(--line-2) 13px, transparent 13px), repeating-linear-gradient(90deg, transparent 0 13px, transparent 13px), repeating-linear-gradient(90deg, var(--line-2) 0 4px, transparent 4px 10px);
+  width: 100%;
+}
+.steps h3 {
+  font: 600 var(--t-5) var(--sans);
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+.steps li > .soft {
+  max-width: 40ch;
+  font: 400 var(--t-3) var(--sans);
+}
+@media (max-width: 800px) {
+  .steps ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* On a narrow screen the line runs down the side. */
+  .steps li {
+    grid-template: auto auto auto / 24px minmax(0, 1fr);
+    padding-bottom: var(--s-7);
+    column-gap: var(--s-4);
+  }
+  .steps li > * {
+    grid-column: 2;
+  }
+  .steps li .dot {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: center;
+    align-self: start;
+    margin: 9px 0 0;
+  }
+  .steps li::before {
+    grid-row: 1 / 5;
+    grid-column: 1;
+    justify-self: center;
+    align-self: stretch;
+    width: 2px !important;
+    height: auto;
+    margin: 14px 0 calc(-14px - var(--s-7));
+    background: var(--line-2) !important;
+  }
+  .steps li:last-child {
+    padding-bottom: 0;
+  }
+  .steps li:last-child::before {
+    display: none;
+  }
+  .act {
+    grid-row: 4;
+    min-height: 0;
+    margin-top: var(--s-3);
+  }
+}

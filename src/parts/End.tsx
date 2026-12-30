@@ -1,37 +1,65 @@
-import { motion, useInView, useReducedMotionConfig, useSpring } from "motion/react";
-import { EyeOff, Scale, UserRoundX } from "lucide-react";
-import { type PointerEvent, type ReactNode, useRef } from "react";
-import type { Text } from "../text/type";
-import { Logo } from "./ui";
+import { useInView } from "motion/react";
+import { Languages } from "lucide-react";
+import { useRef } from "react";
+import { type Note, useVisit } from "../lib/visit";
+import { LINKS, RELEASE } from "../links";
+import { type Lang, LANGS, NAMES, type Text } from "../text/type";
+import { Get } from "./Get";
+import { home, remember } from "./Nav";
+import { Logo, Mark, Sign } from "./ui";
+import "./End.css";
 
-const FACTS = [UserRoundX, EyeOff, Scale];
-
-/** Niobium behind a window. The four panes close, and the three steps climb into place. */
-export function End({ t, children }: { t: Text["end"]; children: ReactNode }) {
-  const ref = useRef<HTMLElement>(null);
-  const seen = useInView(ref, { once: true, amount: 0.5 });
-  const calm = useReducedMotionConfig();
-  const [rotateX, rotateY] = [useSpring(8, { stiffness: 120, damping: 24 }), useSpring(-22, { stiffness: 120, damping: 24 })];
-  const lean = (e: PointerEvent) => {
-    if (calm || e.pointerType !== "mouse") return;
-    const b = ref.current!.getBoundingClientRect();
-    rotateX.set(8 - ((e.clientY - b.top) / b.height - 0.5) * 16);
-    rotateY.set(-22 + ((e.clientX - b.left) / b.width - 0.5) * 24);
-  };
+/** The last word, and a small file with what the visitor did here. */
+export function End({ t }: { t: Text }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const seen = useInView(ref, { once: true, amount: 0.6 });
+  const e = t.end;
   return (
-    <section className="end wrap" ref={ref} data-seen={seen || undefined} onPointerMove={lean}>
-      <div>
-        <h2 className="display">{t.title}</h2>
-        <p className="lead">{t.lead}</p>
-        {children}
-        <ul className="facts">{t.facts.map((f, i) => { const Icon = FACTS[i]; return <li key={f}><Icon size={20} strokeWidth={1.5} aria-hidden />{f}</li>; })}</ul>
-      </div>
-      <div className="view" aria-hidden>
-        <motion.div className="glass" style={{ rotateX, rotateY }}>
-          <Logo size={320} rise />
-          <i /><i /><i /><i />
-        </motion.div>
+    <section className="part end wrap">
+      <div className="card">
+        <div ref={ref}>
+          <Logo size={96} rise={seen} />
+          <h2 className="display">{e.title[0]} <span>{e.title[1]}</span></h2>
+          <p className="lead">{e.lead}</p>
+          <Get t={t.hero} />
+        </div>
+        <Notes t={e.notes} />
       </div>
     </section>
   );
 }
+
+function Notes({ t }: { t: Text["end"]["notes"] }) {
+  const notes = Object.entries(useVisit().notes);
+  const says = (n: Note, key: string) =>
+    key === "decision" ? `${t.chose}. ${n.about}` : key === "undo" ? t.undone : key === "memory" ? t.lost : key === "installer" ? t.real : n.sign === "works" ? t.tried : `${t.sent}: ${n.about}`;
+  return (
+    <aside className="notes" aria-label={t.name}>
+      <p className="path">{t.name}</p>
+      {notes.length ? (
+        <ul>{notes.map(([k, n]) => <li key={k}><Sign is={n.sign} /><span><b>{n.what}</b><small>{says(n, k)}</small></span></li>)}</ul>
+      ) : (
+        <div className="blank"><p>{t.empty}</p><a className="text-link" href="#main">{t.try}</a></div>
+      )}
+      <p className="hint">{t.tab}</p>
+    </aside>
+  );
+}
+
+export const Foot = ({ t, lang }: { t: Text; lang: Lang }) => (
+  <footer className="foot wrap">
+    <div>
+      <a href={LINKS.source}><Mark name="github" size={16} />{t.nav.source}</a>
+      <a href={LINKS.release}>{t.foot.release} v{RELEASE.version}</a>
+      <a href={LINKS.install}>{t.foot.install}</a>
+      <a href={LINKS.licence}>{t.foot.licence}</a>
+      <a href={LINKS.others}>{t.foot.others}</a>
+      <a href={LINKS.x}>X: @niobium_hq</a>
+    </div>
+    <nav aria-label={t.nav.language}>
+      {LANGS.map((l) => <a key={l} href={home(l)} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined} onClick={() => remember(l)}>{NAMES[l]}</a>)}
+      <a href={LINKS.issues}><Languages size={16} strokeWidth={1.75} aria-hidden />{t.foot.translate}</a>
+    </nav>
+    <p>{t.foot.free}</p>
+  </footer>
+);
