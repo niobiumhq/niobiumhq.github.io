@@ -39,25 +39,25 @@ export function Nav({ lang, t }: { lang: Lang; t: Text }) {
     </>
   );
   return (
-    <>
+    <header>
       <i className="top-edge" />
-      <header className={`nav${night ? " night" : ""}`} data-under={under || undefined}>
+      <div className={`nav${night ? " night" : ""}`} data-under={under || undefined}>
         <a className="name" href={home(lang)}><Logo size={28} />Niobium</a>
         <nav aria-label={t.nav.main}>{links}</nav>
         <button type="button" className="opener" popoverTarget="menu">
           <span className="wide"><span className="sr">{t.nav.language}: </span>{NAMES[lang]}<ChevronDown size={16} strokeWidth={1.75} aria-hidden /></span>
           <span className="narrow"><Menu size={20} strokeWidth={1.75} aria-hidden />{t.nav.menu}</span>
         </button>
-        <a className="btn pill offer" data-loud={offer || undefined} href={LINKS.download} aria-label={t.hero.get} onClick={started}><Windows size={14} />{t.nav.get}</a>
-      </header>
+        <a className="btn pill offer" data-loud={offer || undefined} href={LINKS.download} onClick={started}><Windows size={14} />{t.nav.get}</a>
+      </div>
       <div id="menu" popover="auto" ref={menu} className="menu glass" onClick={(e) => (e.target as Element).closest("a") && menu.current!.hidePopover()}>
         <nav className="narrow" aria-label={t.nav.menu}>{links}</nav>
-        <nav aria-label={t.nav.language}>
+        <div role="group" aria-label={t.nav.language}>
           {LANGS.map((l) => (
             <a key={l} href={home(l)} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined} onClick={() => remember(l)}>{NAMES[l]}{l === lang && <Check size={16} strokeWidth={1.75} aria-hidden />}</a>
           ))}
-        </nav>
+        </div>
       </div>
-    </>
+    </header>
   );
 }

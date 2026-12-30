@@ -6,12 +6,12 @@ export default {
   description: "KI-Agenten halten Änderungen, Entscheidungen und Fehlversuche im Projekt fest. Der nächste macht weiter, und du prüfst alles an einem Ort.",
   ogImageAlt: "Vorschau von Niobium - Projektgedächtnis für KI-Agenten unter Windows",
   skip: "Zum Inhalt springen",
-  nav: { main: "Hauptnavigation", how: "So funktioniert es", faq: "Fragen", source: "Quellcode", language: "Sprache", menu: "Menü", get: "Laden" },
+  nav: { main: "Hauptnavigation", how: "So funktioniert es", faq: "Fragen", source: "Quellcode", language: "Sprache", menu: "Menü", get: "Download" },
   hero: {
     title: ["KI-Agenten {agents} vergessen.", "Dein Projekt {niobium} nicht."],
     works: "Funktioniert mit",
     lead: "Agenten halten in einem Ordner in deinem Projekt fest, was sich geändert hat, was du entschieden hast und was nicht geklappt hat. Der nächste liest das und macht weiter.",
-    get: "Für Windows laden",
+    get: "Für Windows herunterladen",
     see: "So funktioniert es",
     facts: ["Kostenlos und quelloffen", "Kein Konto", "Windows 10 und 11"],
     send: "Link an den Computer senden",
@@ -167,7 +167,7 @@ export default {
   install: {
     title: ["Drei Schritte zur Installation.", "Einer sieht bedrohlich aus."],
     lead: "Windows warnt vor Programmen ohne bezahlte Signatur, und Niobium hat noch keine. Das wirst du sehen.",
-    get: { title: "Laden", text: "Eine kleine Datei. Sie installiert sich nur für dein Konto und braucht keine Administratorrechte." },
+    get: { title: "Herunterladen", text: "Eine kleine Datei. Sie installiert sich nur für dein Konto und braucht keine Administratorrechte." },
     warn: { title: "Vorbei am blauen Fenster", text: "Klick auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Probier es zuerst hier:", title2: "Der Computer wurde durch Windows geschützt", text2: "Von Microsoft Defender SmartScreen wurde der Start einer unbekannten App verhindert.", app: "App", publisher: "Herausgeber", unknown: "Unbekannter Herausgeber", more: "Weitere Informationen", run: "Trotzdem ausführen", dont: "Nicht ausführen", ran: "Das war alles. Jetzt öffnet sich die Installation.", again: "Noch einmal", drawn: "Eine Zeichnung. Auf dieser Seite wird nichts ausgeführt." },
     pick: { title: "Projekt auswählen", text: "Du siehst jede Zeile, bevor sie hinzukommt, und kannst jede weglassen.", file: "das Gedächtnis selbst", block: "ein markierter Hinweis für Agenten", left: "Weggelassen" },
     check: { title: "Ist deine Datei echt?", text: "Zieh die Installationsdatei hierher, und die Seite vergleicht sie mit der veröffentlichten Prüfsumme. Die Datei bleibt auf deinem Computer.", choose: "Datei auswählen", busy: "Wird verglichen", same: "Sie ist echt. Jedes Byte stimmt überein.", other: "Das ist nicht die veröffentlichte Installationsdatei. Führ sie nicht aus und lade sie noch einmal.", sum: "Veröffentlichte SHA-256", copy: "Kopieren", copied: "Kopiert" },

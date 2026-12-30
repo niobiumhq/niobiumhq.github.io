@@ -193,6 +193,32 @@ for (const [on, userAgent] of [
     });
   });
 
+for (const colorScheme of ["dark", "light"] as const)
+  test(`everything behind a click can be read too, ${colorScheme}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    await page.goto("/");
+    const press = (css: string, n = 0) => page.locator(css).nth(n).click();
+    const read = async (what: string) => {
+      await page.waitForTimeout(300);
+      const { violations } = await new AxeBuilder({ page }).analyze();
+      expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`), what).toEqual([]);
+    };
+    for (const css of [".segment button:nth-child(2)", ".option .btn", ".more", ".eject", ".added label", ".rows .btn", "summary"]) await press(css);
+    await page.locator("input[type=file]").setInputFiles({ name: "x.exe", mimeType: "application/octet-stream", buffer: Buffer.from("not it") });
+    await read("a decision, the warning, no memory, a wrong file");
+    await press(".segment button", 0);
+    await press(".acts .btn", 0);
+    await press(".chips button");
+    await read("what went wrong");
+    await press(".opener");
+    await read("the menu");
+    await page.keyboard.press("Escape");
+    await press(".tile .text-link");
+    await read("the big picture");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".tile .text-link").first()).toBeFocused();
+  });
+
 test("the menu works on a phone and with the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto("/");

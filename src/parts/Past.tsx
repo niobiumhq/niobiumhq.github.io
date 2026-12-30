@@ -57,7 +57,7 @@ export function Past({ t }: { t: Text["past"] }) {
         <ol className="days wrap">
           {t.days.map((x) => (
             <li key={x.n}>
-              <p className="date"><b>{x.n}</b> {x.month}, {x.weekday}</p>
+              <p className="date">{x.weekday}, <b>{x.n} {x.month}</b></p>
               <Picture d={x} />
               {what(x)}
             </li>
@@ -117,11 +117,11 @@ function Slab({ d, i, at, of }: { d: Day; i: number; at: MotionValue<number>; of
 /** The app's line once more, from the first day to today. Each day can be pressed. */
 function Way({ t, at, day, sign, walk }: { t: Text["past"]; at: MotionValue<number>; day: number; sign: (d: Day) => SignName; walk: (i: number) => void }) {
   const last = t.days.length - 1;
-  const left = useTransform(at, (v) => `${(1 - Math.min(last, Math.max(0, v)) / last) * 100}%`);
+  const transform = useTransform(at, (v) => `translateX(${(-Math.min(last, Math.max(0, v)) / last) * 100}%)`);
   return (
     <div className="wrap way-wrap">
       <div className="way" role="group" aria-label={t.axis}>
-        <motion.i className="here" style={{ left }} />
+        <motion.i className="here" style={{ transform }} />
         {t.days.map((d, i) => (
           <button key={d.n} type="button" style={{ left: `${(1 - i / last) * 100}%` }} aria-current={i === day ? "date" : undefined} aria-label={`${d.n} ${d.month}: ${d.title}`} onClick={() => walk(i)}>
             <i className="dot" data-is={sign(d)} /><span>{d.n}</span>

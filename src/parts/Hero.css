@@ -123,7 +123,10 @@
   }
 }
 @media (max-width: 480px) {
-  .facts li:last-child {
+  .facts {
+    gap: 0 var(--s-4);
+  }
+  .facts li:last-child, .facts li::before {
     display: none;
   }
   .works-with ul {

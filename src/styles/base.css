@@ -314,6 +314,19 @@ a.btn:active {
   }
 }
 
+/* Windows' own contrast themes drop backgrounds, so what is chosen gets a line, and the signs keep their colours. */
+@media (forced-colors: active) {
+  [aria-selected="true"], [aria-pressed="true"], [data-on].option {
+    outline: 2px solid Highlight;
+  }
+  .btn, .card, .frame, .nav, .menu, .toast {
+    border: 1px solid;
+  }
+  .dot, .badge, .sign, .cart, .added i {
+    forced-color-adjust: none;
+  }
+}
+
 /* The way of the project: a line with a dot for each change and a diamond for each decision. */
 .dot {
   --size: 10px;

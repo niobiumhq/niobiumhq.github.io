@@ -149,7 +149,6 @@
 }
 .read[data-none] {
   text-decoration: line-through;
-  opacity: 0.5 !important;
 }
 .says {
   font: 400 var(--t-4) var(--sans);
